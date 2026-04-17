@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbow Thai Community Hub Pro</title>
+  <style>
+    :root{
+      --bg1:#fff7ed;
+      --bg2:#fff;
+      --bg3:#fdf2f8;
+      --text:#171717;
+      --muted:#737373;
+      --line:#e5e7eb;
+      --card:rgba(255,255,255,.88);
+      --shadow:0 12px 30px rgba(0,0,0,.08);
+      --accent:#111827;
+      --accent2:#ec4899;
+      --ok:#10b981;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,"Microsoft YaHei",sans-serif;
+      color:var(--text);
+      background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+      min-height:100vh;
+    }
+    .container{max-width:1400px;margin:0 auto;padding:18px}
+    .hero,.layout{display:grid;gap:16px}
+    .hero{grid-template-columns:1.25fr .75fr}
+    .layout{grid-template-columns:300px 1fr}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(8px);
+    }
+    .hero-main{
+      overflow:hidden;
+      color:#fff;
+      background-image:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;background-position:center;
+      padding:28px;
+    }
+    .hero-side,.section{padding:18px}
+    h1{margin:0 0 10px;font-size:42px}
+    h2{margin:0 0 10px;font-size:24px}
+    .muted{color:var(--muted)}
+    .hero .muted{color:rgba(255,255,255,.85)}
+    .row,.toolbar,.stats,.quick-grid,.song-grid,.radio-grid,.chat-layout,.feed-list,.video-list,.nav-list{display:flex;flex-wrap:wrap;gap:10px}
+    .toolbar{align-items:center}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+    .song-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .radio-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+    .chat-layout{display:grid;grid-template-columns:320px 1fr}
+    .video-list,.feed-list{display:grid;gap:14px}
+    .nav-list{display:grid;gap:10px}
+    .pill,.badge,.tag{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+      background:#fff;font-size:12px
+    }
+    .tag.dark{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.18);color:#fff}
+    .stat{
+      padding:14px;border-radius:20px;border:1px solid var(--line);background:#fff
+    }
+    .stat .num{font-size:24px;font-weight:700}
+    button,input,select,textarea{
+      font:inherit
+    }
+    .btn,.input,.select,.textarea{
+      border-radius:16px;border:1px solid var(--line);background:#fff;min-height:42px
+    }
+    .btn{
+      padding:0 14px;cursor:pointer;font-weight:700
+    }
+    .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .btn.soft{background:#fff}
+    .btn.pink{background:#fce7f3;border-color:#f9a8d4}
+    .input,.select,.textarea{padding:10px 12px;width:100%}
+    .textarea{min-height:110px;resize:vertical}
+    .sidebar-item,.friend-item,.post-card,.video-card,.song-card,.radio-card,.panel{
+      border:1px solid var(--line);background:#fff;border-radius:24px
+    }
+    .friend-item.current-chat{outline:2px solid rgba(236,72,153,.25)}
+    .safe-note{padding:12px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .msg-count{font-size:12px;color:var(--muted);margin-top:4px}
+    .composer-card{padding:16px;border-radius:22px;border:1px solid var(--line);background:#fff}
+    .composer-title{font-weight:700;margin-bottom:6px}
+    .upload-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+    .sidebar-item,.panel{padding:14px}
+    .song-card,.radio-card,.post-card{overflow:hidden}
+    .song-card img,.current-song img{width:100%;height:170px;object-fit:cover;display:block}
+    .song-body,.radio-body,.post-body,.video-body{padding:14px}
+    .song-card.active,.radio-card.current{outline:2px solid rgba(17,24,39,.12)}
+    .current-song{overflow:hidden}
+    .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:6px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+    .tab{padding:10px 8px;border-radius:14px;border:0;background:transparent;cursor:pointer;font-weight:700}
+    .tab.active{background:#111827;color:#fff}
+    .tab-panel{display:none;margin-top:14px}
+    .tab-panel.active{display:block}
+    .avatar{
+      width:42px;height:42px;border-radius:999px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#fb7185,#f59e0b,#22c55e);color:#fff;font-weight:700;flex:0 0 auto
+    }
+    .post-header,.friend-row,.chat-top,.current-top,.radio-top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .post-user{display:flex;gap:10px;align-items:center}
+    .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .media-grid.single{grid-template-columns:1fr}
+    .media-grid img,.media-grid video,.video-player{width:100%;border-radius:16px;display:block;object-fit:cover;background:#000}
+    .video-player{max-height:72vh}
+    .chat-messages{height:420px;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#fafafa;padding:14px}
+    .bubble-wrap{display:flex;margin-bottom:10px}
+    .bubble-wrap.me{justify-content:flex-end}
+    .bubble{max-width:75%;padding:10px 12px;border-radius:18px;background:#fff}
+    .bubble.me{background:#111827;color:#fff}
+    .small{font-size:12px;color:var(--muted)}
+    .hero-actions{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+    .hidden{display:none!important}
+    .stack{display:grid;gap:12px}
+    .preview-grid{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+    .preview-grid.single{grid-template-columns:1fr}
+    .preview-grid img,.preview-grid video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#000}
+    .linkish{color:#2563eb;cursor:pointer;text-decoration:underline}
+    .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px;background:#fff}
+    .composer-card{padding:18px;border:2px dashed #f9a8d4;background:linear-gradient(135deg,#fff,#fff7ed,#fdf2f8);border-radius:24px;display:grid;gap:12px;margin-bottom:14px}
+    .composer-title{font-size:22px;font-weight:800}
+    .upload-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .dropzone{padding:18px;border:2px dashed #fb7185;border-radius:20px;background:#fff;display:grid;gap:10px}
+    .source-frame{width:100%;height:480px;border:1px solid var(--line);border-radius:22px;background:#fff}
+    .source-note{padding:12px 14px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+    .sticky-tools{position:sticky;top:12px;z-index:5}
+    
+    .auth-overlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,rgba(255,247,237,.98),rgba(255,255,255,.98),rgba(253,242,248,.98));display:flex;align-items:center;justify-content:center;padding:18px}
+    .auth-shell{width:min(1120px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .auth-card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:24px;backdrop-filter:blur(8px)}
+    .auth-hero{background-image:linear-gradient(rgba(17,24,39,.62),rgba(17,24,39,.34)),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;color:#fff;display:grid;gap:14px;align-content:space-between}
+    .auth-grid{display:grid;gap:12px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px}
+    .auth-tab{border:0;border-radius:14px;background:transparent;padding:12px 10px;font-weight:800;cursor:pointer}
+    .auth-tab.active{background:#111827;color:#fff}
+    .auth-panel{display:none;gap:10px}
+    .auth-panel.active{display:grid}
+    .auth-badges{display:flex;flex-wrap:wrap;gap:8px}
+    .auth-note{padding:12px 14px;border-radius:18px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px}
+    .auth-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .auth-stat{padding:14px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+    .auth-shell .input,.auth-shell .textarea{background:#fff}
+    .user-mini-card{display:grid;gap:10px;padding:14px;border-radius:20px;border:1px solid var(--line);background:#fff}
+    .avatar-photo{width:62px;height:62px;border-radius:999px;object-fit:cover;border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+    .avatar-photo.large{width:88px;height:88px}
+    .avatar-stack{display:flex;align-items:center;gap:12px}
+    .account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .account-card{padding:16px;border-radius:22px;border:1px solid var(--line);background:#fff;display:grid;gap:10px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+    .top-account-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .admin-table{width:100%;border-collapse:collapse;font-size:14px}
+    .admin-table th,.admin-table td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+    .locked-app{overflow:hidden}
+
+    @media (max-width: 1100px){
+      .hero,.layout,.chat-layout,.song-grid,.radio-grid{grid-template-columns:1fr}
+      .tabs{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-shell">
+      <section class="auth-card auth-hero">
+        <div>
+          <div class="tag dark">🏳️‍🌈 彩虹友好社区 / 登录入口</div>
+          <h1 style="font-size:40px;margin-top:14px">Rainbow Thai Community Hub Pro</h1>
+          <div class="muted" style="color:rgba(255,255,255,.88)">先登录再进入社区。支持注册、登录、头像上传、自我介绍、个人主页、管理员入口。这个单文件版本是本地演示架构：界面和数据结构可扩展，但真正支撑 10 亿以上真实注册，需要后端数据库、对象存储、鉴权服务和 CDN。</div>
+        </div>
+        <div class="auth-grid">
+          <div class="auth-badges">
+            <span class="tag dark">本地演示账号系统</span>
+            <span class="tag dark">个人主页</span>
+            <span class="tag dark">头像上传</span>
+            <span class="tag dark">管理员后台</span>
+          </div>
+          <div class="auth-stat-grid">
+            <div class="auth-stat"><div class="small" style="color:#fff">目标架构</div><div style="font-size:26px;font-weight:800">1B+</div><div class="small" style="color:rgba(255,255,255,.8)">可扩展设计说明</div></div>
+            <div class="auth-stat"><div class="small" style="color:#fff">社区模块</div><div style="font-size:26px;font-weight:800">9</div><div class="small" style="color:rgba(255,255,255,.8)">动态 / 视频 / 聊天 / 音乐</div></div>
+            <div class="auth-stat"><div class="small" style="color:#fff">默认管理员</div><div style="font-size:18px;font-weight:800">rainbow_admin</div><div class="small" style="color:rgba(255,255,255,.8)">密码：Rainbow@2026</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">登录</button>
+          <button class="auth-tab" data-auth-tab="register">注册</button>
+        </div>
+        <div class="auth-panel active" id="authPanelLogin" style="margin-top:14px">
+          <input class="input" id="loginUsername" placeholder="输入账号">
+          <input class="input" id="loginPassword" type="password" placeholder="输入密码">
+          <button class="btn primary" id="loginBtn">进入社区</button>
+          <div class="auth-note">管理员账号已经预置在本地演示版里，你也可以直接注册普通账号进入。</div>
+        </div>
+        <div class="auth-panel" id="authPanelRegister" style="margin-top:14px">
+          <input class="input" id="registerUsername" placeholder="设置账号，至少 3 位">
+          <input class="input" id="registerPassword" type="password" placeholder="设置密码，至少 4 位">
+          <input class="input" id="registerCity" placeholder="城市，例如 Kuala Lumpur">
+          <textarea class="textarea" id="registerBio" placeholder="写一段自我介绍"></textarea>
+          <button class="btn primary" id="registerBtn">注册并进入</button>
+          <div class="auth-note">这个 HTML 版本会把账号信息保存在当前浏览器本地，仅适合演示和原型，不适合真实生产环境。</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="card hero-main">
+        <div class="tag dark">🏳️‍🌈 彩虹社区 + 聊天 + 泰语歌 + 泰语电台 + 动态广场</div>
+        <div class="hero-actions">
+          <div>
+            <h1>Rainbow Thai Community Hub</h1>
+            <div class="muted">独立 HTML 版本：面向彩虹友好社群的社区站，整合泰友圈、彩虹圈、lala圈、视频号、聊天、泰语歌曲和泰语电台。支持发布照片/视频动态、查看我的动态、私聊好友与站内听歌听电台。</div>
+          </div>
+          <button class="btn primary" id="openCreateBtn">发布内容</button>
+        </div>
+      </div>
+      <div class="card hero-side">
+        <div class="stack">
+          <div class="panel">
+            <div class="small">快捷入口 / 我的动态 / 社区聊天</div>
+            <div class="nav-list" id="quickNav"></div>
+          </div>
+          <div class="stats" id="statsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="stack">
+        <div class="card section">
+          <div class="nav-list">
+            <div class="sidebar-item"><strong>泰语歌曲库</strong><div class="small">热歌 / 抒情 / 乐队 / 民俗 / 独立</div></div>
+            <div class="sidebar-item"><strong>泰语电台</strong><div class="small">新闻 / 热歌 / 谈话 / 地方台 / 民俗台</div></div>
+            <div class="sidebar-item"><strong>社区聊天</strong><div class="small">加好友、私聊、最近对话、破冰消息</div></div>
+            <div class="sidebar-item"><strong>社区广场</strong><div class="small">泰友圈 / 彩虹圈 / lala圈支持照片和视频，视频号仅上传视频</div></div>
+          </div>
+        </div>
+        <div class="safe-note">这里是彩虹友好社区风格页面，侧重社交、音乐、动态与聊天体验。</div>
+        <div class="card current-song" id="currentSongCard"></div>
+        <div class="card section" id="currentRadioPanel"></div>
+      </aside>
+
+      <main>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="music">歌曲</button>
+          <button class="tab" data-tab="radio">电台</button>
+          <button class="tab" data-tab="friends">聊天</button>
+          <button class="tab" data-tab="thai_friends">泰友圈</button>
+          <button class="tab" data-tab="rainbow">彩虹圈</button>
+          <button class="tab" data-tab="lala">lala圈</button>
+          <button class="tab" data-tab="video">视频号</button>
+        </div>
+
+        <section class="tab-panel active" id="panel-music">
+          <div class="card section stack">
+            <div class="composer-card">
+              <div class="composer-title">🎵 明显上传区 / 真实泰语歌曲区</div>
+              <div class="small">这里显示真实歌曲来源。下方是泰语歌曲列表，右上角“发布内容”可继续发动态；你也可以直接用这里的快捷按钮发布。</div>
+              <div class="upload-actions">
+                <button class="btn primary" data-open-create="thai_friends">发到泰友圈</button>
+                <button class="btn soft" data-open-create="rainbow">发到彩虹圈</button>
+                <button class="btn soft" data-open-create="lala">发到lala圈</button>
+                <button class="btn pink" data-open-video-create="1">上传视频到视频号</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input class="input" id="songSearch" placeholder="搜索泰语歌..." />
+              <select class="select" id="songCollection">
+                <option>全部</option>
+                <option>泰语热歌</option>
+                <option>泰语抒情</option>
+                <option>泰语乐队</option>
+                <option>泰语民俗</option>
+                <option>泰语独立</option>
+              </select>
+              <select class="select" id="songSort">
+                <option value="popular">按热度</option>
+                <option value="name">按名称</option>
+              </select>
+            </div>
+            <div id="songSourcePanel" class="stack"></div>
+            <div class="song-grid" id="songGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-radio">
+          <div class="card section stack">
+            <div class="composer-card">
+              <div class="composer-title">📻 真电台入口</div>
+              <div class="small">这里不再用假播放。选择电台后会显示真实来源预览区，并支持一键打开真电台。</div>
+            </div>
+            <div class="toolbar">
+              <input class="input" id="radioSearch" placeholder="搜索泰语电台..." />
+              <select class="select" id="radioCategory"></select>
+              <select class="select" id="radioScope">
+                <option>全部电台</option>
+                <option>我的电台</option>
+              </select>
+            </div>
+            <div class="small">这里已重置为泰语电台列表，支持按分类查看、设为当前电台、收藏与站内试听。</div>
+            <div class="quick-grid" id="radioQuickGrid"></div>
+            <div id="radioSourcePanel" class="stack"></div>
+            <div class="radio-grid" id="radioGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-friends">
+          <div class="chat-layout">
+            <div class="card section stack">
+              <div class="toolbar">
+                <input class="input" id="newFriendName" placeholder="输入用户名添加聊天对象" />
+                <button class="btn primary" id="addFriendBtn">添加</button>
+              </div>
+              <input class="input" id="friendSearch" placeholder="搜索好友、申请或最近对话" />
+              <div class="safe-note">支持加好友、打开私聊、从动态一键发起聊天，聊天记录会保存在当前浏览器。</div><div id="friendList" class="stack"></div>
+            </div>
+            <div class="card section stack">
+              <div class="chat-top">
+                <strong id="activeFriendTitle">请选择好友开始聊天</strong>
+                <span class="badge">私聊空间</span>
+              </div>
+              <div class="toolbar" id="icebreakerBar">
+                <button class="btn soft" data-ice="你好呀，很高兴认识你">打招呼</button>
+                <button class="btn soft" data-ice="你最近在听什么泰语歌？">聊音乐</button>
+                <button class="btn soft" data-ice="你平时更喜欢哪个圈子的内容？">聊兴趣</button>
+              </div>
+              <div class="chat-messages" id="chatMessages"></div>
+              <div class="toolbar">
+                <input class="input" id="chatDraft" placeholder="请选择好友后输入消息" />
+                <button class="btn primary" id="sendChatBtn">发送</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-thai_friends">
+          <div class="card section">
+            <div class="composer-card sticky-tools">
+              <div class="composer-title">📸 泰友圈 发动态区</div>
+              <div class="dropzone">
+                <div>照片、视频、文字动态都从这里发，上传入口已加粗并前置。</div>
+                <div class="upload-actions">
+                  <button class="btn primary" data-open-create="thai_friends">发布到泰友圈</button>
+                  <button class="btn soft" data-open-create-self="thai_friends">只看我的泰友圈动态</button>
+                </div>
+              </div>
+            </div>
+            <div id="feed-thai_friends" class="feed-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-rainbow">
+          <div class="card section">
+            <div class="composer-card sticky-tools">
+              <div class="composer-title">📸 彩虹圈 发动态区</div>
+              <div class="dropzone">
+                <div>照片、视频、文字动态都从这里发，上传入口已加粗并前置。</div>
+                <div class="upload-actions">
+                  <button class="btn primary" data-open-create="rainbow">发布到彩虹圈</button>
+                  <button class="btn soft" data-open-create-self="rainbow">只看我的彩虹圈动态</button>
+                </div>
+              </div>
+            </div>
+            <div id="feed-rainbow" class="feed-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-lala">
+          <div class="card section">
+            <div class="composer-card sticky-tools">
+              <div class="composer-title">📸 lala圈 发动态区</div>
+              <div class="dropzone">
+                <div>照片、视频、文字动态都从这里发，上传入口已加粗并前置。</div>
+                <div class="upload-actions">
+                  <button class="btn primary" data-open-create="lala">发布到lala圈</button>
+                  <button class="btn soft" data-open-create-self="lala">只看我的lala圈动态</button>
+                </div>
+              </div>
+            </div>
+            <div id="feed-lala" class="feed-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-video">
+          <div class="card section">
+            <div class="composer-card sticky-tools">
+              <div class="composer-title">🎬 视频号上传区</div>
+              <div class="dropzone">
+                <div>这里只能上传你自己的视频，发布后可在“我的动态”里查看自己发过的内容。</div>
+                <div class="upload-actions">
+                  <button class="btn primary" data-open-video-create="1">上传我的视频</button>
+                  <button class="btn soft" data-only-my-videos="1">只看我的视频</button>
+                </div>
+              </div>
+            </div>
+            <div id="videoList" class="video-list"></div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="createDialog" style="border:0;padding:0;background:transparent">
+    <div class="card section" style="width:min(760px,calc(100vw - 24px));">
+      <div class="chat-top">
+        <h2 style="margin:0">发布动态 / 视频号</h2>
+        <button class="btn soft" id="closeCreateBtn">关闭</button>
+      </div>
+      <div class="stack">
+        <div class="toolbar">
+          <button class="btn primary" id="modeLogBtn">圈子动态</button>
+          <button class="btn soft" id="modeVideoBtn">视频号</button>
+          <select class="select" id="createCircle">
+            <option value="thai_friends">泰友圈</option>
+            <option value="rainbow">彩虹圈</option>
+            <option value="lala">lala圈</option>
+          </select>
+        </div>
+        <input class="input" id="createTopic" placeholder="输入话题标签" />
+        <textarea class="textarea" id="createText" placeholder="写点动态内容..."></textarea>
+        <div class="toolbar">
+          <input type="file" id="createFiles" class="input" multiple />
+          <span class="small" id="createHint">圈子和视频号都支持上传图片或视频</span>
+        </div>
+        <div id="previewGrid" class="preview-grid hidden"></div>
+        <button class="btn primary" id="submitCreateBtn">立即发布</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const DEMO_AUDIO = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+    let CURRENT_USER = "You";
+    const RADIO_FAVORITES_KEY = "thai_music_radio_favorites_v1_html";
+    const SONG_CURRENT_KEY = "thai_music_current_song_v1_html";
+    const POSTS_STORAGE_KEY = "thai_social_posts_v3_local_media";
+    const FEED_FILTER_KEY = "thai_social_feed_filter_v3_html";
+    const MEDIA_DB_NAME = "rainbow_media_db_v10";
+    const MEDIA_STORE_NAME = "media_files";
+
+    const covers = [
+      "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+    ];
+
+    
+    
+    const songs = [
+      { id: 1, title: "Bangkok Night Ride", artist: "Rainbow Mix 01", duration: "6:13", genre: "流行电子", mood: "夜晚", cover: covers[0], tag: "可直播", plays: 18920, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", collection: "曼谷夜色" },
+      { id: 2, title: "Thai Sunset Pop", artist: "Rainbow Mix 02", duration: "5:31", genre: "轻快流行", mood: "放松", cover: covers[1], tag: "可直播", plays: 17640, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", collection: "泰式流行" },
+      { id: 3, title: "May Pen Rai Mood", artist: "Rainbow Mix 03", duration: "5:03", genre: "抒情 Pop", mood: "温柔", cover: covers[2], tag: "可直播", plays: 16210, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", collection: "泰式流行" },
+      { id: 4, title: "Chiang Mai Breeze", artist: "Rainbow Mix 04", duration: "4:42", genre: "清新氛围", mood: "早晨", cover: covers[3], tag: "可直播", plays: 15400, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", collection: "清新白天" },
+      { id: 5, title: "Thai Street Pulse", artist: "Rainbow Mix 05", duration: "6:09", genre: "律动节拍", mood: "街头", cover: covers[4], tag: "可直播", plays: 15180, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", collection: "曼谷节奏" },
+      { id: 6, title: "Island Rainbow", artist: "Rainbow Mix 06", duration: "5:20", genre: "海岛氛围", mood: "旅行", cover: covers[5], tag: "可直播", plays: 14930, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3", collection: "海岛假日" },
+      { id: 7, title: "Neon Tuk Tuk", artist: "Rainbow Mix 07", duration: "6:12", genre: "电子节奏", mood: "活力", cover: covers[6], tag: "可直播", plays: 14550, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3", collection: "曼谷节奏" },
+      { id: 8, title: "Rainbow Rooftop", artist: "Rainbow Mix 08", duration: "5:39", genre: "Lo-fi", mood: "夜聊", cover: covers[7], tag: "可直播", plays: 14200, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3", collection: "彩虹夜聊" },
+      { id: 9, title: "Silom Afterglow", artist: "Rainbow Mix 09", duration: "5:35", genre: "城市流行", mood: "微醺", cover: covers[0], tag: "可直播", plays: 13880, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3", collection: "彩虹夜聊" },
+      { id: 10, title: "Pride in Bangkok", artist: "Rainbow Mix 10", duration: "6:29", genre: "舞曲", mood: "自信", cover: covers[1], tag: "可直播", plays: 13560, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3", collection: "彩虹派对" },
+      { id: 11, title: "Thai River Lights", artist: "Rainbow Mix 11", duration: "5:13", genre: "抒情电子", mood: "安静", cover: covers[2], tag: "可直播", plays: 13210, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3", collection: "温柔深夜" },
+      { id: 12, title: "Lotus Lounge", artist: "Rainbow Mix 12", duration: "5:02", genre: "轻电子", mood: "松弛", cover: covers[3], tag: "可直播", plays: 12800, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3", collection: "温柔深夜" },
+      { id: 13, title: "Phuket Moon", artist: "Rainbow Mix 13", duration: "5:45", genre: "海边律动", mood: "浪漫", cover: covers[4], tag: "可直播", plays: 12540, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3", collection: "海岛假日" },
+      { id: 14, title: "Thai Daydream", artist: "Rainbow Mix 14", duration: "5:49", genre: "Chill Pop", mood: "慵懒", cover: covers[5], tag: "可直播", plays: 12130, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3", collection: "清新白天" },
+      { id: 15, title: "Rainbow Café Bangkok", artist: "Rainbow Mix 15", duration: "5:20", genre: "咖啡馆", mood: "聊天", cover: covers[6], tag: "可直播", plays: 11890, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3", collection: "彩虹夜聊" },
+      { id: 16, title: "Thai Glow Finale", artist: "Rainbow Mix 16", duration: "5:44", genre: "收尾慢歌", mood: "回味", cover: covers[7], tag: "可直播", plays: 11570, audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3", pageUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3", collection: "温柔深夜" }
+    ];
+
+
+    const radioStations = [
+      { id: 1, name: "Green Wave 106.5 FM", category: "成人流行", city: "Bangkok", desc: "经典泰语流行与轻松收听。", official: true, schedule: "24小时", daily: true, language: "Thai", livePage: "https://atime.live/greenwave", source: "ATIME 官方", streamUrl: "https://atimeonline.smartclick.co.th/green", backupStreams: ["https://atimeonline2.smartclick.co.th/green"] },
+      { id: 2, name: "COOL 93 Fahrenheit", category: "流行音乐", city: "Bangkok", desc: "主流音乐与舒适收听。", official: true, schedule: "24小时", daily: true, language: "Thai", livePage: "https://www.coolism.net/", source: "COOLISM", streamUrl: "https://coolism-web3rd.cdn.byteark.com/stream/1/", backupStreams: ["https://coolism-web.cdn.byteark.com/stream/1/"] },
+      { id: 3, name: "FM 95 Lukthung Mahanakorn", category: "ลูกทุ่ง", city: "Bangkok", desc: "泰国民俗、乡村与ลูกทุ่ง内容。", official: true, schedule: "24小时", daily: true, language: "Thai", livePage: "https://ltmfm95.mcot.net/ltmfm95/th", source: "MCOT", streamUrl: "http://rstream.mcot.net:8000/fm95", backupStreams: ["http://rstream.mcot.net:9078/", "http://rstream.mcot.net:9040/"] },
+      { id: 4, name: "Met 107 FM", category: "都市音乐", city: "Bangkok", desc: "都市感热门歌曲与娱乐内容。", official: true, schedule: "24小时", daily: true, language: "Thai", livePage: "https://met107.mcot.net/", source: "MCOT", streamUrl: "https://rcdn.mcot.net/radiocdn_edge/fm107.stream_aac/chunklist.m3u8", backupStreams: ["http://rstream.mcot.net:8000/fm107"] },
+      { id: 5, name: "Chill 89 FM", category: "轻松氛围", city: "Bangkok", desc: "适合学习和夜晚放松收听。", official: true, schedule: "24小时", daily: true, language: "Thai", livePage: "https://www.atime.live/chillonline", source: "ATIME", streamUrl: "https://atimeonline3.smartclick.co.th/chill", backupStreams: [] },
+      { id: 6, name: "Radio Thailand World Service", category: "新闻综合", city: "Bangkok", desc: "泰国新闻、资讯与综合广播。", official: true, schedule: "全天节目", daily: true, language: "Thai", livePage: "https://onlineradiobox.com/th/thailandworldservice/?lang=en", source: "Online Radio Box", streamUrl: "https://nbt.prd.go.th/th/radio/embed?id=71", backupStreams: [] }
+    ];
+
+    let posts = [
+      { id: 101, user: "Nok", circle: "thai_friends", type: "log", text: "今天把新找到的泰语热歌做成了一条动态，顺手发几张照片记录一下。", media: [{ type: "image", url: "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?q=80&w=1200&auto=format&fit=crop" }, { type: "image", url: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop" }], likes: 28, comments: ["求这组歌单", "照片氛围很好"], topic: "泰语热歌", createdAt: "2026-04-10T20:15:00+08:00" },
+      { id: 102, user: "Beam", circle: "thai_friends", type: "video", text: "发一个我刚录的泰语歌翻唱视频。", media: [{ type: "video", url: "https://www.w3schools.com/html/mov_bbb.mp4" }], likes: 52, comments: ["这条很好听", "再来一首"], topic: "翻唱视频", createdAt: "2026-04-10T21:05:00+08:00" },
+      { id: 103, user: "Mild", circle: "rainbow", type: "log", text: "彩虹圈今日动态：咖啡馆打卡加泰语歌循环，顺便上传两张照片。", media: [{ type: "image", url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" }, { type: "image", url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" }], likes: 91, comments: ["氛围感很强", "这组动态不错"], topic: "彩虹日常", createdAt: "2026-04-10T22:10:00+08:00" },
+      { id: 104, user: "You", circle: "lala", type: "log", text: "lala圈现在可以直接发照片和视频动态了。", media: [{ type: "image", url: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop" }], likes: 15, comments: ["终于可以直接发了"], topic: "圈子升级" },
+      { id: 105, user: "You", circle: "lala", type: "video", text: "视频号现在是独立的视频上传区，只放视频内容。", media: [{ type: "video", url: "https://www.w3schools.com/html/movie.mp4" }], likes: 18, comments: ["这个逻辑更清楚了"], topic: "视频号" }
+    ];
+
+    let friends = [
+      { id: 1, name: "Nok", status: "friend" },
+      { id: 2, name: "Beam", status: "friend" },
+      { id: 3, name: "Mint", status: "friend" },
+      { id: 4, name: "Mild", status: "request_received" }
+    ];
+
+    let messages = [
+      { id: 1, friendName: "Nok", sender: "Nok", text: "你最近在听哪首泰语歌？", time: "09:10" },
+      { id: 2, friendName: "Nok", sender: CURRENT_USER, text: "我最近在循环 Ink Waruntorn。", time: "09:12" },
+      { id: 3, friendName: "Beam", sender: "Beam", text: "看到你发的视频了，很好听。", time: "10:25" }
+    ];
+
+    let currentSong = songs[0] || null;
+    let isSongPlaying = false;
+    let currentRadio = radioStations[0] || null;
+    let embedSongUrl = (songs[0] || {}).pageUrl || "";
+    let embedRadioUrl = (radioStations[0] || {}).livePage || "";
+    let feedFilters = loadFeedFilters();
+    let activeFriend = (friends.find(f => f.status === "friend") || {}).name || "";
+    let createMode = "log";
+    let songAudio = new Audio();
+    let radioAudio = new Audio();
+    let radioPlayingId = null;
+    let volatilePostIds = new Set();
+
+    function isQuotaError(err){
+      const msg = String((err && err.message) || err || '').toLowerCase();
+      return msg.includes('quota') || msg.includes('space') || msg.includes('storage') || msg.includes('exceeded');
+    }
+    function isIdbBlocked(err){
+      const msg = String((err && err.message) || err || '').toLowerCase();
+      return msg.includes('db_') || msg.includes('indexeddb') || msg.includes('notallowed') || msg.includes('security');
+    }
+
+    function getFavorites(){
+      try{
+        return JSON.parse(localStorage.getItem(RADIO_FAVORITES_KEY) || "[]");
+      }catch{
+        return [];
+      }
+    }
+    function setFavorites(list){
+      localStorage.setItem(RADIO_FAVORITES_KEY, JSON.stringify(list));
+    }
+    function isFavorite(id){
+      return getFavorites().some(item => item.id === id);
+    }
+    function toggleFavorite(station){
+      const list = getFavorites();
+      const exists = list.some(item => item.id === station.id);
+      const next = exists ? list.filter(item => item.id !== station.id) : [...list, station];
+      setFavorites(next);
+      renderRadio();
+      renderStats();
+      renderCurrentRadio();
+    }
+    function loadSocialData(){
+      try{
+        const savedFriends = JSON.parse(localStorage.getItem(FRIENDS_STORAGE_KEY) || "null");
+        if(Array.isArray(savedFriends) && savedFriends.length) friends = savedFriends;
+      }catch{}
+      try{
+        const savedMessages = JSON.parse(localStorage.getItem(MESSAGES_STORAGE_KEY) || "null");
+        if(Array.isArray(savedMessages) && savedMessages.length) messages = savedMessages;
+      }catch{}
+    }
+    function saveSocialData(){
+      localStorage.setItem(FRIENDS_STORAGE_KEY, JSON.stringify(friends));
+      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(messages));
+    }
+    function ensureFriendForChat(name){
+      if(!name || name === CURRENT_USER) return;
+      const existing = friends.find(f => f.name.toLowerCase() === String(name).toLowerCase());
+      if(existing){
+        if(existing.status !== "friend") existing.status = "friend";
+      }else{
+        friends.push({ id: Date.now(), name, status: "friend" });
+      }
+      saveSocialData();
+    }
+    function openChatWith(name, preset=""){
+      if(!name || name === CURRENT_USER) return;
+      ensureFriendForChat(name);
+      activeFriend = name;
+      activateTab("friends");
+      renderFriendList();
+      renderChat();
+      const draft = document.getElementById("chatDraft");
+      if(draft && preset){ draft.value = preset; draft.focus(); }
+    }
+    function friendNames(){
+      return friends.filter(f => f.status === "friend").map(f => f.name);
+    }
+    function isVisibleInThaiFriends(post){
+      return post.user === CURRENT_USER || friendNames().includes(post.user);
+    }
+    function getVisiblePosts(circle){
+      return posts.filter(post => {
+        if(post.circle !== circle) return false;
+        if(!matchesFeedFilter(post, circle)) return false;
+        if(circle === "thai_friends") return isVisibleInThaiFriends(post);
+        return true;
+      });
+    }
+    function circleLabel(circle){
+      if(circle === "rainbow") return "彩虹圈";
+      if(circle === "lala") return "lala圈";
+      if(circle === "video") return "视频号";
+      return "泰友圈";
+    }
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+    function formatDateTime(input){
+      const date = input ? new Date(input) : new Date();
+      if(Number.isNaN(date.getTime())) return "刚刚";
+      const pad = n => String(n).padStart(2, "0");
+      return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+    function normalizeSavedPosts(list){
+      return (Array.isArray(list) ? list : []).map(post => ({
+        ...post,
+        createdAt: post.createdAt || new Date().toISOString(),
+        media: Array.isArray(post.media) ? post.media.map(item => ({
+          ...item,
+          url: item.url || ""
+        })) : []
+      }));
+    }
+    function isBlobUrl(url){
+      return typeof url === "string" && url.startsWith("blob:");
+    }
+    function mediaAvailable(item){
+      return item && item.url && !isBlobUrl(item.url);
+    }
+    function fileToDataUrl(file){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("read_failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+    function fileToObjectUrl(file){
+      return URL.createObjectURL(file);
+    }
+    function imageFileToCompressedDataUrl(file, maxWidth = 1600, quality = 0.82){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxWidth / img.width || 1);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try{
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            }catch(err){ reject(err); }
+          };
+          img.onerror = () => reject(new Error('image_decode_failed'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('read_failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+    async function buildPersistentMediaItem(file){
+      const isVideo = file.type.startsWith("video");
+      const mediaKey = makeMediaKey(isVideo ? "video" : "image");
+      const base = {
+        type: isVideo ? "video" : "image",
+        url: "",
+        mediaKey,
+        name: file.name,
+        size: file.size,
+        persistent: true,
+        temporary: false
+      };
+      try{
+        await mediaStorePut(mediaKey, file);
+        return { ...base, storedAs: "indexeddb" };
+      }catch(err){
+        try{
+          const dataUrl = isVideo ? await fileToDataUrl(file) : await imageFileToCompressedDataUrl(file, 1440, 0.78);
+          const maxLength = isVideo ? 8 * 1024 * 1024 : 2.4 * 1024 * 1024;
+          if(String(dataUrl).length < maxLength){
+            return { ...base, mediaKey: "", url: dataUrl, storedAs: "dataUrl", persistent: true, temporary: false };
+          }
+        }catch{}
+        const reason = isVideo ? "video_local_save_failed" : "image_local_save_failed";
+        throw new Error(reason);
+      }
+    }
+    function openMediaDb(){
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if(!db.objectStoreNames.contains(MEDIA_STORE_NAME)) db.createObjectStore(MEDIA_STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("db_open_failed"));
+      });
+    }
+    async function mediaStorePut(key, file){
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+        tx.objectStore(MEDIA_STORE_NAME).put(file, key);
+        tx.oncomplete = () => { db.close(); resolve(key); };
+        tx.onerror = () => { db.close(); reject(tx.error || new Error("db_put_failed")); };
+      });
+    }
+    async function mediaStoreGet(key){
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE_NAME, "readonly");
+        const req = tx.objectStore(MEDIA_STORE_NAME).get(key);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error || new Error("db_get_failed")); };
+      });
+    }
+    async function mediaStoreDelete(key){
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+        tx.objectStore(MEDIA_STORE_NAME).delete(key);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error || new Error("db_delete_failed")); };
+      });
+    }
+    async function dataUrlToBlob(dataUrl){
+      const res = await fetch(dataUrl);
+      return await res.blob();
+    }
+    function makeMediaKey(prefix="media"){
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
+    }
+    async function compactPostsForStorage(){
+      return;
+    }
+    async function savePosts(options = {}){
+      const persistable = posts.filter(post => !volatilePostIds.has(post.id)).map(post => ({
+        ...post,
+        media: (Array.isArray(post.media) ? post.media : []).filter(item => !item.temporary).map(item => ({ ...item }))
+      }));
+      localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(persistable));
+    }
+    async function deletePostMedia(post){
+      const media = Array.isArray(post && post.media) ? post.media : [];
+      for (const item of media){
+        if(item && item.mediaKey){
+          try{ await mediaStoreDelete(item.mediaKey); }catch{}
+        }
+        if(item && item.temporary && item.url && String(item.url).startsWith('blob:')){
+          try{ URL.revokeObjectURL(item.url); }catch{}
+        }
+      }
+    }
+    async function hydrateMedia(root){
+      const nodes = [...root.querySelectorAll("[data-media-key]")];
+      for (const node of nodes){
+        const key = node.dataset.mediaKey;
+        if(!key) continue;
+        try{
+          const blob = await mediaStoreGet(key);
+          if(!blob) continue;
+          const objectUrl = URL.createObjectURL(blob);
+          node.src = objectUrl;
+        }catch{}
+      }
+    }
+    function matchesFeedFilter(post, circle){
+      const filter = feedFilters[circle];
+      if(filter === "mine") return post.user === CURRENT_USER;
+      return true;
+    }
+    function loadPosts(){
+      try{
+        const saved = JSON.parse(localStorage.getItem(POSTS_STORAGE_KEY) || "[]");
+        if(Array.isArray(saved) && saved.length) posts = normalizeSavedPosts(saved);
+        else posts = normalizeSavedPosts(posts);
+      }catch{
+        posts = normalizeSavedPosts(posts);
+      }
+    }
+    function loadFeedFilters(){
+      try{
+        return JSON.parse(localStorage.getItem(FEED_FILTER_KEY) || '{}');
+      }catch{
+        return {};
+      }
+    }
+    function saveFeedFilters(){
+      localStorage.setItem(FEED_FILTER_KEY, JSON.stringify(feedFilters));
+    }
+    function setFeedFilter(circle, value){
+      feedFilters[circle] = value;
+      saveFeedFilters();
+      renderFeeds();
+    }
+
+    function renderQuickNav(){
+      const root = document.getElementById("quickNav");
+      root.innerHTML = `
+        <button class="btn soft" data-go="music">泰语歌曲</button>
+        <button class="btn soft" data-go="radio">泰语电台</button>
+        <button class="btn soft" data-go="friends">社区聊天</button>
+        <button class="btn soft" data-go="video">视频号</button>
+        <button class="btn soft" data-go="rainbow">彩虹圈</button>
+        <button class="btn soft" data-go="thai_friends" id="jumpMyPostsBtn">我的动态</button>
+        <button class="btn soft" id="clearTempCacheBtn">清理旧缓存</button>
+        <button class="btn soft" id="clearMyPostsBtn">清理我的动态</button>
+      `;
+      [...root.querySelectorAll("[data-go]")].forEach(btn=>{
+        btn.onclick=()=>activateTab(btn.dataset.go);
+      });
+      const clearBtn = document.getElementById('clearTempCacheBtn');
+      if(clearBtn){
+        clearBtn.onclick = async()=>{
+          const mine = posts.filter(p => p.user === CURRENT_USER);
+          for(const post of mine){ await deletePostMedia(post); }
+          posts = posts.filter(p => p.user !== CURRENT_USER || !volatilePostIds.has(p.id));
+          volatilePostIds = new Set();
+          try{ await savePosts(); }catch{}
+          renderFeeds(); renderStats(); alert('已尝试清理我发布的本地媒体缓存；如果你要彻底腾空间，也可以删除不需要的旧动态。');
+        };
+      }
+      const clearMineBtn = document.getElementById('clearMyPostsBtn');
+      if(clearMineBtn){
+        clearMineBtn.onclick = async()=>{
+          const mine = posts.filter(p => p.user === CURRENT_USER);
+          for(const post of mine){ await deletePostMedia(post); }
+          posts = posts.filter(p => p.user !== CURRENT_USER);
+          try{ await savePosts(); }catch{}
+          renderFeeds(); renderStats();
+          alert('已删除我发布的全部动态和本地媒体。');
+        };
+      }
+    }
+
+    function renderStats(){
+      const root = document.getElementById("statsGrid");
+      const favs = getFavorites().length;
+      const allVisible = getVisiblePosts("thai_friends").length + getVisiblePosts("rainbow").length + getVisiblePosts("lala").length;
+      root.innerHTML = `
+        <div class="stat"><div class="small">泰语歌曲</div><div class="num">${songs.length}</div><div class="small">纯泰语歌单</div></div>
+        <div class="stat"><div class="small">泰语电台</div><div class="num">${radioStations.length}</div><div class="small">新闻 + 音乐 + 地方台</div></div>
+        <div class="stat"><div class="small">收藏电台</div><div class="num">${favs}</div><div class="small">本地保存</div></div>
+        <div class="stat"><div class="small">社区动态</div><div class="num">${allVisible}</div><div class="small">好友 + 公开</div></div>
+      `;
+    }
+
+    function playSong(song){
+      if(!song || !song.audioUrl) return;
+      currentSong = song;
+      if(songAudio.src === song.audioUrl && !songAudio.paused){
+        songAudio.pause();
+        isSongPlaying = false;
+      }else{
+        songAudio.src = song.audioUrl;
+        songAudio.play().then(()=>{ isSongPlaying = true; renderCurrentSong(); renderSongs(); renderSongSourcePanel(); }).catch(()=>{ isSongPlaying = false; });
+      }
+      renderCurrentSong();
+      renderSongs();
+      renderSongSourcePanel();
+    }
+    songAudio.addEventListener('pause', ()=>{ isSongPlaying = false; renderCurrentSong(); renderSongs(); renderSongSourcePanel(); });
+    songAudio.addEventListener('play', ()=>{ isSongPlaying = true; renderCurrentSong(); renderSongs(); renderSongSourcePanel(); });
+    songAudio.addEventListener('ended', ()=>{ isSongPlaying = false; renderCurrentSong(); renderSongs(); renderSongSourcePanel(); });
+
+    function renderCurrentSong(){
+      const root = document.getElementById("currentSongCard");
+      const song = currentSong || songs[0];
+      root.innerHTML = `
+        <img src="${song.cover}" alt="">
+        <div class="song-body">
+          <div class="small">当前歌曲 / 可直接点击播放</div>
+          <div style="font-size:22px;font-weight:700;margin-top:4px">${escapeHtml(song.title)}</div>
+          <div class="small">${escapeHtml(song.artist)}</div>
+          <div class="row" style="margin-top:10px">
+            <span class="badge">${escapeHtml(song.collection)}</span>
+            <span class="badge">${escapeHtml(song.genre)}</span>
+            <span class="badge">直链音频</span>
+          </div>
+          <div class="toolbar" style="margin-top:12px">
+            <button class="btn primary" id="playCurrentSongBtn">${isSongPlaying && currentSong && currentSong.id === song.id ? '暂停歌曲' : '点击播放'}</button>
+            <button class="btn soft" id="openCurrentSongBtn">打开音频直链</button>
+          </div>
+          <audio controls style="width:100%;margin-top:12px" src="${escapeHtml(song.audioUrl || '')}"></audio>
+        </div>
+      `;
+      document.getElementById("playCurrentSongBtn").onclick = ()=>playSong(song);
+      document.getElementById("openCurrentSongBtn").onclick = ()=> window.open(song.audioUrl || song.pageUrl, '_blank');
+    }
+
+    function filteredSongs(){
+      const q = document.getElementById("songSearch").value.trim().toLowerCase();
+      const collection = document.getElementById("songCollection").value;
+      const sort = document.getElementById("songSort").value;
+      let list = songs.filter(s => `${s.title} ${s.artist} ${s.genre} ${s.collection}`.toLowerCase().includes(q));
+      if(collection !== "全部") list = list.filter(s => s.collection === collection);
+      if(sort === "popular") list = [...list].sort((a,b)=>b.plays-a.plays);
+      if(sort === "name") list = [...list].sort((a,b)=>a.title.localeCompare(b.title));
+      return list;
+    }
+
+    function renderSongs(){
+      const root = document.getElementById("songGrid");
+      root.innerHTML = filteredSongs().map(song => `
+        <div class="song-card ${currentSong && currentSong.id === song.id ? 'active' : ''}">
+          <img src="${song.cover}" alt="">
+          <div class="song-body">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+              <div>
+                <div style="font-weight:700">${escapeHtml(song.title)}</div>
+                <div class="small">${escapeHtml(song.artist)}</div>
+              </div>
+              <span class="badge">${escapeHtml(song.tag)}</span>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <span class="badge">${escapeHtml(song.collection)}</span>
+              <span class="badge">${escapeHtml(song.genre)}</span>
+              <span class="badge">${escapeHtml(song.mood)}</span>
+            </div>
+            <div class="small" style="margin-top:10px">${song.duration} · ${song.plays.toLocaleString()} 播放</div>
+            <div class="toolbar" style="margin-top:12px">
+              <button class="btn primary" style="flex:1" data-song-id="${song.id}">${currentSong && currentSong.id === song.id && isSongPlaying ? "暂停" : "立即播放"}</button>
+              <button class="btn soft" data-open-song="${song.id}">打开直链</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      [...root.querySelectorAll("[data-song-id]")].forEach(btn=>{
+        btn.onclick = ()=>{
+          const id = Number(btn.dataset.songId);
+          const song = songs.find(s=>s.id===id);
+          if(!song) return;
+          playSong(song);
+        };
+      });
+      [...root.querySelectorAll("[data-open-song]")].forEach(btn=>{
+        btn.onclick = ()=>{
+          const id = Number(btn.dataset.openSong);
+          const song = songs.find(s=>s.id===id);
+          if(song) window.open(song.audioUrl || song.pageUrl, '_blank');
+        };
+      });
+    }
+
+    function renderSongSourcePanel(){
+      const root = document.getElementById("songSourcePanel");
+      const song = currentSong || songs[0];
+      root.innerHTML = `
+        <div class="panel">
+          <div class="chat-top">
+            <div>
+              <div class="small">站内歌曲播放器</div>
+              <strong>${escapeHtml(song.title)}</strong>
+              <div class="small">${escapeHtml(song.artist)} · ${escapeHtml(song.duration)}</div>
+            </div>
+            <div class="upload-actions">
+              <button class="btn primary" id="songPlayInlineBtn">${isSongPlaying && currentSong && currentSong.id === song.id ? '暂停歌曲' : '点击播放'}</button>
+              <button class="btn soft" id="songOpenBtn">打开音频直链</button>
+            </div>
+          </div>
+          <div class="source-note" style="margin:12px 0">已经改成可直接点击的音频直链，不再用之前容易打不开的嵌入网页。</div>
+          <audio controls style="width:100%" src="${escapeHtml(song.audioUrl || '')}"></audio>
+          <div class="toolbar" style="margin-top:12px">
+            <button class="btn soft" id="songCopyBtn">复制音频链接</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("songPlayInlineBtn").onclick = ()=>playSong(song);
+      document.getElementById("songOpenBtn").onclick = ()=> window.open(song.audioUrl || song.pageUrl, '_blank');
+      document.getElementById("songCopyBtn").onclick = async()=>{ try{ await navigator.clipboard.writeText(song.audioUrl || song.pageUrl || ''); }catch{} };
+    }
+
+    function initRadioFilters(){
+      const categorySelect = document.getElementById("radioCategory");
+      const categories = ["全部", ...new Set(radioStations.map(r=>r.category))];
+      categorySelect.innerHTML = categories.map(c=>`<option>${escapeHtml(c)}</option>`).join("");
+    }
+
+    function filteredRadios(){
+      const q = document.getElementById("radioSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("radioCategory").value;
+      const scope = document.getElementById("radioScope").value;
+      const favIds = new Set(getFavorites().map(x=>x.id));
+      let list = radioStations.filter(r => `${r.name} ${r.category} ${r.city}`.toLowerCase().includes(q));
+      if(cat !== "全部") list = list.filter(r => r.category === cat);
+      if(scope === "我的电台") list = list.filter(r => favIds.has(r.id));
+      return list;
+    }
+
+    function renderCurrentRadio(){
+      const root = document.getElementById("currentRadioPanel");
+      if(!currentRadio){
+        root.innerHTML = `<div class="empty">还没有选中的电台</div>`;
+        return;
+      }
+      root.innerHTML = `
+        <div class="small">当前电台 / 站内直听</div>
+        <div style="font-size:22px;font-weight:700;margin:6px 0">${escapeHtml(currentRadio.name)}</div>
+        <div class="small">${escapeHtml(currentRadio.desc)}</div>
+        <div class="row" style="margin-top:10px">
+          <span class="badge">${escapeHtml(currentRadio.category)}</span>
+          <span class="badge">${escapeHtml(currentRadio.city)}</span>
+          <span class="badge">${isFavorite(currentRadio.id) ? "已收藏" : "未收藏"}</span>
+        </div>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn primary" id="playCurrentRadioBtn">${radioPlayingId === currentRadio.id ? "停止播放" : "点击收听"}</button>
+          <button class="btn soft" id="favCurrentRadioBtn">${isFavorite(currentRadio.id) ? "取消收藏" : "收藏电台"}</button>
+          <button class="btn soft" id="radioPageBtn">官网页面</button>
+        </div>
+      `;
+      document.getElementById("playCurrentRadioBtn").onclick = ()=>playRadio(currentRadio);
+      document.getElementById("favCurrentRadioBtn").onclick = ()=>toggleFavorite(currentRadio);
+      document.getElementById("radioPageBtn").onclick = ()=>window.open(currentRadio.livePage, '_blank');
+    }
+
+    function renderRadioQuick(){
+      const root = document.getElementById("radioQuickGrid");
+      const list = radioStations.slice(0,4);
+      root.innerHTML = list.map(r=>`
+        <button class="btn soft" data-quick-radio="${r.id}">
+          ${escapeHtml(r.name)}
+        </button>
+      `).join("");
+      [...root.querySelectorAll("[data-quick-radio]")].forEach(btn=>{
+        btn.onclick=()=>{
+          const station = radioStations.find(r=>r.id===Number(btn.dataset.quickRadio));
+          if(station){ currentRadio = station; renderCurrentRadio(); renderRadio(); }
+        };
+      });
+    }
+
+
+    function playRadio(station){
+      if(!station) return;
+      if(radioPlayingId === station.id){
+        radioAudio.pause();
+        radioAudio.removeAttribute("src");
+        radioAudio.load();
+        radioPlayingId = null;
+        renderRadio();
+        renderCurrentRadio();
+        renderRadioSourcePanel();
+        return;
+      }
+      currentRadio = station;
+      const streams = [station.streamUrl, ...(station.backupStreams || [])].filter(Boolean);
+      let idx = 0;
+      const tryPlay = ()=>{
+        if(idx >= streams.length){
+          radioPlayingId = null;
+          renderRadio();
+          renderCurrentRadio();
+          renderRadioSourcePanel(`当前浏览器无法直接播放这个电台流，你可以点“官网页面”尝试网页播放器。`);
+          return;
+        }
+        const src = streams[idx++];
+        radioAudio.pause();
+        radioAudio.src = src;
+        radioAudio.load();
+        const handleError = ()=>{
+          radioAudio.removeEventListener("error", handleError);
+          tryPlay();
+        };
+        radioAudio.addEventListener("error", handleError, { once:true });
+        radioAudio.play().then(()=>{
+          radioAudio.removeEventListener("error", handleError);
+          radioPlayingId = station.id;
+          renderRadio();
+          renderCurrentRadio();
+          renderRadioSourcePanel();
+        }).catch(()=>{
+          radioAudio.removeEventListener("error", handleError);
+          tryPlay();
+        });
+      };
+      tryPlay();
+    }
+
+    function renderRadioSourcePanel(message=""){
+      const root = document.getElementById("radioSourcePanel");
+      const station = currentRadio || radioStations[0];
+      root.innerHTML = `
+        <div class="panel">
+          <div class="chat-top">
+            <div>
+              <div class="small">站内电台播放器</div>
+              <strong>${escapeHtml(station.name)}</strong>
+              <div class="small">${escapeHtml(station.source)} · ${escapeHtml(station.city)}</div>
+            </div>
+            <div class="upload-actions">
+              <button class="btn primary" id="radioPlayInlineBtn">${radioPlayingId === station.id ? "停止播放" : "点击收听"}</button>
+              <button class="btn soft" id="radioOpenBtn">官网页面</button>
+            </div>
+          </div>
+          <div class="source-note" style="margin:12px 0">现在改成站内直接听，不需要跳转。部分浏览器首次播放可能会要求你点一次按钮授权声音。</div>
+          ${message ? `<div class="badge" style="margin-bottom:10px">${escapeHtml(message)}</div>` : ``}
+          <audio controls style="width:100%" ${radioPlayingId === station.id ? '' : 'muted'} src="${radioPlayingId === station.id ? (radioAudio.currentSrc || station.streamUrl || '') : (station.streamUrl || '')}"></audio>
+        </div>
+      `;
+      document.getElementById("radioPlayInlineBtn").onclick = ()=>playRadio(station);
+      document.getElementById("radioOpenBtn").onclick = ()=>window.open(station.livePage, '_blank');
+    }
+
+    function renderRadio(){
+      const root = document.getElementById("radioGrid");
+      const list = filteredRadios();
+      if(!list.length){
+        root.innerHTML = `<div class="empty">当前筛选条件下没有电台。</div>`;
+        return;
+      }
+      root.innerHTML = list.map(station => `
+        <div class="radio-card ${currentRadio && currentRadio.id===station.id ? 'current' : ''}">
+          <div class="radio-body">
+            <div class="radio-top">
+              <strong>${escapeHtml(station.name)}</strong>
+              <div class="row">
+                <span class="badge">${escapeHtml(station.city)}</span>
+                <span class="badge">${currentRadio && currentRadio.id===station.id ? "当前电台" : "LIVE"}</span>
+              </div>
+            </div>
+            <div class="small" style="margin-top:8px">${escapeHtml(station.desc)}</div>
+            <div class="row" style="margin-top:10px">
+              <span class="badge">${escapeHtml(station.category)}</span>
+              <span class="badge">${escapeHtml(station.schedule)}</span>
+              <span class="badge">泰语</span>
+              <span class="badge">${escapeHtml(station.source)}</span>
+              ${station.official ? `<span class="badge">官方/权威</span>` : ``}
+            </div>
+            <div class="small" style="margin-top:10px">该站已改成站内播放器模式，点击后可直接听，不需要跳转。</div>
+            <div class="toolbar" style="margin-top:12px">
+              <button class="btn primary" data-select-radio="${station.id}">${currentRadio && currentRadio.id===station.id ? "当前电台" : "设为当前电台"}</button>
+              <button class="btn soft" data-play-radio="${station.id}">${radioPlayingId === station.id ? "停止播放" : "点击收听"}</button>
+              <button class="btn ${isFavorite(station.id) ? 'pink' : 'soft'}" data-fav-radio="${station.id}">${isFavorite(station.id) ? "已收藏" : "收藏"}</button>
+              <button class="btn soft" data-copy-radio="${station.id}">复制流地址</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      [...root.querySelectorAll("[data-select-radio]")].forEach(btn=>{
+        btn.onclick=()=>{
+          const st = radioStations.find(r=>r.id===Number(btn.dataset.selectRadio));
+          if(st){ currentRadio = st; renderCurrentRadio(); renderRadio(); }
+        };
+      });
+      [...root.querySelectorAll("[data-play-radio]")].forEach(btn=>{
+        btn.onclick=()=>{
+          const st = radioStations.find(r=>r.id===Number(btn.dataset.playRadio));
+          if(st) playRadio(st);
+        };
+      });
+      [...root.querySelectorAll("[data-fav-radio]")].forEach(btn=>{
+        btn.onclick=()=>{
+          const st = radioStations.find(r=>r.id===Number(btn.dataset.favRadio));
+          if(st) toggleFavorite(st);
+        };
+      });
+      [...root.querySelectorAll("[data-copy-radio]")].forEach(btn=>{
+        btn.onclick=async()=>{
+          const st = radioStations.find(r=>r.id===Number(btn.dataset.copyRadio));
+          if(!st) return;
+          try{ await navigator.clipboard.writeText(st.livePage); }catch{}
+        };
+      });
+    }
+
+    function renderFriendList(){
+      const root = document.getElementById("friendList");
+      const q = document.getElementById("friendSearch").value.trim().toLowerCase();
+      const list = friends.filter(f => f.name.toLowerCase().includes(q));
+      root.innerHTML = list.map(friend => `
+        <div class="friend-item panel ${activeFriend===friend.name ? 'current' : ''}">
+          <div class="friend-row">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="avatar">${friend.name.slice(0,1).toUpperCase()}</div>
+              <div>
+                <div><strong>${escapeHtml(friend.name)}</strong></div>
+                <div class="small">${friend.status === "friend" ? "已成为好友" : friend.status === "request_received" ? "收到好友申请" : "已发送申请"}</div>
+                <div class="msg-count">${messages.filter(m => m.friendName===friend.name).length} 条聊天记录</div>
+              </div>
+            </div>
+            ${friend.status === "friend" ? '<span class="badge">好友</span>' : ''}
+          </div>
+          ${friend.status === "request_received" ? `<div class="toolbar" style="margin-top:10px"><button class="btn primary" data-accept-friend="${friend.name}">接受</button></div>` : ""}
+          ${friend.status === "friend" ? `<div class="toolbar" style="margin-top:10px"><button class="btn soft" data-open-chat="${friend.name}">打开聊天</button></div>` : ""}
+        </div>
+      `).join("");
+
+      [...root.querySelectorAll("[data-accept-friend]")].forEach(btn=>{
+        btn.onclick=()=>{
+          const name = btn.dataset.acceptFriend;
+          friends = friends.map(f => f.name===name ? {...f, status:"friend"} : f);
+          if(!activeFriend) activeFriend = name;
+          saveSocialData();
+          renderFriendList();
+          renderChat();
+          renderStats();
+        };
+      });
+      [...root.querySelectorAll("[data-open-chat]")].forEach(btn=>{
+        btn.onclick=()=>{
+          activeFriend = btn.dataset.openChat;
+          renderFriendList();
+          renderChat();
+        };
+      });
+    }
+
+    function renderChat(){
+      document.getElementById("activeFriendTitle").textContent = activeFriend || "请选择好友开始聊天";
+      const draftInput = document.getElementById("chatDraft");
+      draftInput.disabled = !activeFriend;
+      draftInput.placeholder = activeFriend ? `发消息给 ${activeFriend}` : "请选择好友";
+      const root = document.getElementById("chatMessages");
+      if(!activeFriend){
+        root.innerHTML = `<div class="empty">先从左侧选择一个好友，或者在动态里点“私聊TA”。</div>`;
+        return;
+      }
+      const conv = messages.filter(m => m.friendName === activeFriend);
+      root.innerHTML = conv.length ? conv.map(msg => `
+        <div class="bubble-wrap ${msg.sender===CURRENT_USER ? 'me' : ''}">
+          <div class="bubble ${msg.sender===CURRENT_USER ? 'me' : ''}">
+            <div>${escapeHtml(msg.text)}</div>
+            <div class="small" style="margin-top:6px;color:${msg.sender===CURRENT_USER ? 'rgba(255,255,255,.7)' : '#737373'}">${escapeHtml(msg.sender)} · ${escapeHtml(msg.time)}</div>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">还没有消息，试试上面的破冰按钮，或者直接打个招呼。</div>`;
+      root.scrollTop = root.scrollHeight;
+    }
+
+    function renderPostCard(post){
+      const media = post.media || [];
+      const singleVideo = media.length === 1 && media[0].type === "video";
+      const usableMedia = media.filter(mediaAvailable);
+      const renderableMedia = media.filter(item => mediaAvailable(item) || item.mediaKey);
+      const mediaHtml = !renderableMedia.length ? "" : `
+        <div class="media-grid ${singleVideo ? 'single' : ''}">
+          ${renderableMedia.slice(0,9).map(item => {
+            const srcAttr = item.url ? `src="${item.url}"` : "";
+            const keyAttr = item.mediaKey ? `data-media-key="${item.mediaKey}"` : "";
+            return item.type === "image"
+              ? `<img ${srcAttr} ${keyAttr} alt="">`
+              : `<video ${srcAttr} ${keyAttr} controls></video>`;
+          }).join("")}
+        </div>
+      `;
+      return `
+        <div class="post-card">
+          <div class="post-body">
+            <div class="post-header">
+              <div class="post-user">
+                <div class="avatar">${post.user.slice(0,1).toUpperCase()}</div>
+                <div>
+                  <div><strong>${escapeHtml(post.user)}</strong></div>
+                  <div class="small">${circleLabel(post.circle)} · ${post.type === "video" ? "视频动态" : "图文动态"} · 发布时间 ${formatDateTime(post.createdAt)}${volatilePostIds.has(post.id) ? ' · 临时发布' : ''}</div>
+                </div>
+              </div>
+              <div class="row">
+                <span class="badge">${post.circle === "thai_friends" ? "仅好友可见" : "公开"}</span>
+                <span class="badge">${escapeHtml(post.topic)}</span>
+                ${post.user === CURRENT_USER ? `<span class="badge">我的动态</span><button class="btn soft" data-delete-post="${post.id}">删除</button>` : ``}
+              </div>
+            </div>
+            <p style="line-height:1.8">${escapeHtml(post.text)}</p>
+            ${mediaHtml || `<div class="small">暂无媒体内容</div>`}
+            <div class="toolbar" style="margin-top:12px">
+              <button class="btn soft" data-like-post="${post.id}">点赞 ${post.likes}</button>
+              <span class="badge">评论 ${post.comments.length}</span>
+              ${post.user !== CURRENT_USER ? `<button class="btn pink" data-chat-user="${escapeHtml(post.user)}">私聊TA</button>` : ``}
+            </div>
+            <div class="stack" style="margin-top:10px">
+              ${(post.comments || []).map(c => `<div class="panel">${escapeHtml(c)}</div>`).join("")}
+              <div class="toolbar">
+                <input class="input" data-comment-input="${post.id}" placeholder="写下你的评论..." />
+                <button class="btn primary" data-comment-post="${post.id}">发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function wirePostActions(root){
+      [...root.querySelectorAll("[data-like-post]")].forEach(btn=>{
+        btn.onclick=async()=>{
+          const id = Number(btn.dataset.likePost);
+          posts = posts.map(p => p.id===id ? {...p, likes:p.likes+1} : p);
+          await await savePosts();
+          renderFeeds();
+          renderStats();
+        };
+      });
+      [...root.querySelectorAll("[data-comment-post]")].forEach(btn=>{
+        btn.onclick=async()=>{
+          const id = Number(btn.dataset.commentPost);
+          const input = root.querySelector(`[data-comment-input="${id}"]`);
+          if(!input || !input.value.trim()) return;
+          posts = posts.map(p => p.id===id ? {...p, comments:[...p.comments, input.value.trim()]} : p);
+          savePosts();
+          renderFeeds();
+        };
+      });
+      [...root.querySelectorAll("[data-delete-post]")].forEach(btn=>{
+        btn.onclick=async()=>{
+          const id = Number(btn.dataset.deletePost);
+          const target = posts.find(p => p.id === id && p.user === CURRENT_USER);
+          if(target) await deletePostMedia(target);
+          posts = posts.filter(p => !(p.id === id && p.user === CURRENT_USER));
+          await savePosts();
+          renderFeeds();
+          renderStats();
+        };
+      });
+      [...root.querySelectorAll("[data-chat-user]")].forEach(btn=>{
+        btn.onclick=()=>openChatWith(btn.dataset.chatUser, "你好呀，很高兴在这里认识你。");
+      });
+    }
+
+    function renderFeeds(){
+      ["thai_friends","rainbow","lala"].forEach(circle => {
+        const root = document.getElementById(`feed-${circle}`);
+        const list = getVisiblePosts(circle);
+        root.innerHTML = list.length ? list.map(renderPostCard).join("") : `<div class="empty">还没有可见动态，先发布第一条吧。</div>`;
+        hydrateMedia(root);
+        wirePostActions(root);
+      });
+
+      const videoRoot = document.getElementById("videoList");
+      const onlyMineVideo = !!feedFilters.videoMine;
+      const videos = posts.filter(p => p.circle==="video" && p.type==="video" && p.media[0] && p.media[0].type==="video" && (mediaAvailable(p.media[0]) || p.media[0].mediaKey) && (!onlyMineVideo || p.user===CURRENT_USER));
+      videoRoot.innerHTML = videos.length ? videos.map(post => `
+        <div class="video-card">
+          <div class="video-body">
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <div class="row">
+                <span class="badge">${circleLabel(post.circle)}</span>
+                <span class="badge">${post.circle === "thai_friends" ? "仅好友可见" : "公开"}</span>
+                <span class="badge">发布时间 ${formatDateTime(post.createdAt)}</span>
+              </div>
+              <strong>@${escapeHtml(post.user)}</strong>
+            </div>
+            <p style="line-height:1.8">${escapeHtml(post.text)}</p>
+            <video class="video-player" ${post.media[0].url ? `src="${post.media[0].url}"` : ""} ${post.media[0].mediaKey ? `data-media-key="${post.media[0].mediaKey}"` : ""} controls></video>
+            <div class="toolbar" style="margin-top:12px">
+              <span class="badge">点赞 ${post.likes}</span>
+              <span class="badge">评论 ${post.comments.length}</span>
+              ${post.user !== CURRENT_USER ? `<button class="btn pink" data-chat-user="${escapeHtml(post.user)}">私聊TA</button>` : ``}
+              ${post.user === CURRENT_USER ? `<button class="btn soft" data-delete-post="${post.id}">删除我的视频</button>` : ``}
+            </div>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">这个分区还没有视频内容。</div>`;
+      hydrateMedia(videoRoot);
+      wirePostActions(videoRoot);
+    }
+
+    function activateTab(name){
+      [...document.querySelectorAll(".tab")].forEach(tab=>{
+        tab.classList.toggle("active", tab.dataset.tab === name);
+      });
+      [...document.querySelectorAll(".tab-panel")].forEach(panel=>{
+        panel.classList.toggle("active", panel.id === `panel-${name}`);
+      });
+    }
+
+    function initTabs(){
+      [...document.querySelectorAll(".tab")].forEach(tab=>{
+        tab.onclick=()=>activateTab(tab.dataset.tab);
+      });
+    }
+
+    function initCreateDialog(){
+      const dialog = document.getElementById("createDialog");
+      const filesInput = document.getElementById("createFiles");
+      const previewGrid = document.getElementById("previewGrid");
+      const hint = document.getElementById("createHint");
+      const text = document.getElementById("createText");
+
+      function refreshModeUI(){
+        document.getElementById("modeLogBtn").classList.toggle("primary", createMode==="log");
+        document.getElementById("modeLogBtn").classList.toggle("soft", createMode!=="log");
+        document.getElementById("modeVideoBtn").classList.toggle("primary", createMode==="video");
+        document.getElementById("modeVideoBtn").classList.toggle("soft", createMode!=="video");
+        filesInput.accept = createMode === "log" ? "image/*,video/*" : "video/*";
+        filesInput.multiple = createMode === "log";
+        hint.textContent = createMode === "log" ? "泰友圈、彩虹圈、lala圈支持上传图片或视频" : "视频号仅支持上传单个视频，发布后只会显示在视频号";
+        text.placeholder = createMode === "video" ? "写你的视频说明..." : "写点动态内容...";
+        document.getElementById("createCircle").disabled = createMode === "video";
+        document.getElementById("createCircle").style.opacity = createMode === "video" ? '.55' : '1';
+      }
+
+      function renderPreview(){
+        const files = [...filesInput.files || []];
+        if(!files.length){
+          previewGrid.classList.add("hidden");
+          previewGrid.innerHTML = "";
+          return;
+        }
+        previewGrid.classList.remove("hidden");
+        previewGrid.className = `preview-grid ${files.length === 1 ? 'single' : ''}`;
+        previewGrid.innerHTML = files.slice(0,9).map(file=>{
+          const url = URL.createObjectURL(file);
+          return file.type.startsWith("video")
+            ? `<video src="${url}" controls></video>`
+            : `<img src="${url}" alt="">`;
+        }).join("");
+      }
+
+      function openCreate(circle, mode="log"){
+        createMode = mode;
+        document.getElementById("createCircle").value = circle || "thai_friends";
+        filesInput.value = "";
+        refreshModeUI();
+        renderPreview();
+        dialog.showModal();
+      }
+      document.getElementById("openCreateBtn").onclick = ()=>openCreate("thai_friends", "log");
+      [...document.querySelectorAll("[data-open-create]")].forEach(btn=>{ btn.onclick=()=>openCreate(btn.dataset.openCreate, "log"); });
+      [...document.querySelectorAll("[data-open-video-create]")].forEach(btn=>{ btn.onclick=()=>{ activateTab("video"); openCreate("lala", "video"); }; });
+      [...document.querySelectorAll("[data-open-create-self]")].forEach(btn=>{ btn.onclick=()=>{ setFeedFilter(btn.dataset.openCreateSelf, "mine"); }; });
+      const onlyMineVideosBtn = document.querySelector("[data-only-my-videos]");
+      if(onlyMineVideosBtn){ onlyMineVideosBtn.onclick=()=>{ feedFilters.videoMine = !feedFilters.videoMine; saveFeedFilters(); renderFeeds(); }; }
+      document.getElementById("closeCreateBtn").onclick = ()=>dialog.close();
+      document.getElementById("modeLogBtn").onclick = ()=>{ createMode="log"; filesInput.value=""; refreshModeUI(); renderPreview(); };
+      document.getElementById("modeVideoBtn").onclick = ()=>{ createMode="video"; filesInput.value=""; refreshModeUI(); renderPreview(); };
+      filesInput.onchange = renderPreview;
+
+      document.getElementById("submitCreateBtn").onclick = async()=>{
+        const topic = document.getElementById("createTopic").value.trim() || "分享";
+        const content = document.getElementById("createText").value.trim();
+        const circle = document.getElementById("createCircle").value;
+        const files = [...filesInput.files || []];
+
+        if(!content && !files.length) return;
+
+        if(createMode === "log"){
+          const imageFiles = files.filter(f => f.type.startsWith("image"));
+          const videoFiles = files.filter(f => f.type.startsWith("video"));
+          if(videoFiles.length && imageFiles.length){ alert("日志或圈子动态只能上传图片组或单个视频，不支持混传。"); return; }
+          if(imageFiles.length > 9){ alert("最多上传9张图片。"); return; }
+          if(videoFiles.length > 1){ alert("最多上传1个视频。"); return; }
+        }else{
+          const videoFiles = files.filter(f => f.type.startsWith("video"));
+          const imageFiles = files.filter(f => f.type.startsWith("image"));
+          if(imageFiles.length){ alert("视频号目前只支持上传视频。"); return; }
+          if(videoFiles.length > 1){ alert("视频号最多上传1个视频。"); return; }
+          if(!videoFiles.length){ alert("视频号请上传自己的视频。"); return; }
+        }
+
+        const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+        const maxSingleVideoMb = 60;
+        const maxImagesMb = 20;
+        if(createMode === "video" && files[0] && files[0].size > maxSingleVideoMb * 1024 * 1024){
+          alert(`单个视频请控制在 ${maxSingleVideoMb}MB 以内。`);
+          return;
+        }
+        if(createMode === "log" && totalBytes > maxImagesMb * 1024 * 1024 && files.every(f => f.type.startsWith("image"))){
+          alert(`图片总大小请控制在 ${maxImagesMb}MB 以内。`);
+          return;
+        }
+
+        let media = [];
+        try{
+          media = await Promise.all(files.map(file => buildPersistentMediaItem(file)));
+        }catch(err){
+          console.error(err);
+          alert("发布失败：文件读取失败，请重新选择照片或视频后再试。");
+          return;
+        }
+
+        const newPost = {
+          id: Date.now(),
+          user: CURRENT_USER,
+          circle: createMode === "video" ? "video" : circle,
+          type: createMode,
+          text: content,
+          media,
+          likes: 0,
+          comments: [],
+          topic,
+          createdAt: new Date().toISOString()
+        };
+
+        posts.unshift(newPost);
+
+        try{
+          await savePosts();
+        }catch(err){
+          console.error(err);
+          posts = posts.filter(p => p.id !== newPost.id);
+          alert("发布失败：媒体没能在当前设备本地保存。现在会优先保存在浏览器本地数据库，其次才保存为本地数据。请换小一点的图片或视频，或先删除旧动态后重试。");
+          return;
+        }
+
+        document.getElementById("createTopic").value = "";
+        document.getElementById("createText").value = "";
+        filesInput.value = "";
+        renderPreview();
+        dialog.close();
+        renderFeeds();
+        renderStats();
+        activateTab(createMode === "video" ? "video" : newPost.circle);
+      };
+
+      refreshModeUI();
+    }
+
+    function bindEvents(){
+      document.getElementById("songSearch").oninput = renderSongs;
+      document.getElementById("songCollection").onchange = renderSongs;
+      document.getElementById("songSort").onchange = renderSongs;
+
+      document.getElementById("radioSearch").oninput = renderRadio;
+      document.getElementById("radioCategory").onchange = renderRadio;
+      document.getElementById("radioScope").onchange = renderRadio;
+
+      document.getElementById("friendSearch").oninput = renderFriendList;
+      document.getElementById("addFriendBtn").onclick = ()=>{
+        const input = document.getElementById("newFriendName");
+        const name = input.value.trim();
+        if(!name) return;
+        if(friends.some(f => f.name.toLowerCase() === name.toLowerCase())) return;
+        friends.push({ id: Date.now(), name, status: "request_sent" });
+        input.value = "";
+        saveSocialData();
+        renderFriendList();
+      };
+      const jumpMyPostsBtn = document.getElementById("jumpMyPostsBtn");
+      if(jumpMyPostsBtn){ jumpMyPostsBtn.onclick = ()=>{ setFeedFilter("thai_friends", "mine"); activateTab("thai_friends"); }; }
+      document.getElementById("sendChatBtn").onclick = ()=>{
+        const draft = document.getElementById("chatDraft");
+        if(!activeFriend || !draft.value.trim()) return;
+        messages.push({
+          id: Date.now(),
+          friendName: activeFriend,
+          sender: CURRENT_USER,
+          text: draft.value.trim(),
+          time: new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})
+        });
+        draft.value = "";
+        saveSocialData();
+        renderFriendList();
+        renderChat();
+      };
+      const chatDraftInput = document.getElementById("chatDraft");
+      if(chatDraftInput){
+        chatDraftInput.addEventListener("keydown", (e)=>{
+          if(e.key === "Enter"){
+            e.preventDefault();
+            document.getElementById("sendChatBtn").click();
+          }
+        });
+      }
+      [...document.querySelectorAll("[data-ice]")].forEach(btn=>{
+        btn.onclick = ()=>{
+          if(!activeFriend) return activateTab("friends");
+          const draft = document.getElementById("chatDraft");
+          draft.value = btn.dataset.ice;
+          draft.focus();
+        };
+      });
+    }
+
+    function init(){
+      loadPosts();
+      loadSocialData();
+      initTabs();
+      initRadioFilters();
+      renderQuickNav();
+      renderStats();
+      renderCurrentSong();
+      renderCurrentRadio();
+      renderSongs();
+      renderSongSourcePanel();
+      renderRadioQuick();
+      renderRadioSourcePanel();
+      renderRadio();
+      renderFriendList();
+      renderChat();
+      renderFeeds();
+      initCreateDialog();
+      bindEvents();
+    }
+
+
+    const CHAT_MEDIA_KEY = "rainbow_chat_media_v7";
+    const PROFILE_KEY = "rainbow_profile_v7";
+    const VISITOR_KEY = "rainbow_visitors_v7";
+    let mediaRecorder = null;
+    let recordingChunks = [];
+    let recordingStream = null;
+    let isRecordingVoice = false;
+
+    function getProfile(){
+      try{
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{"name":"You","bio":"欢迎来到我的彩虹主页","tags":["泰语歌","彩虹圈","聊天中"],"city":"Kuala Lumpur"}');
+      }catch{
+        return {name:"You",bio:"欢迎来到我的彩虹主页",tags:["泰语歌","彩虹圈","聊天中"],city:"Kuala Lumpur"};
+      }
+    }
+    function saveProfile(profile){ localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); }
+    function getVisitors(){
+      try{
+        const existing = JSON.parse(localStorage.getItem(VISITOR_KEY) || 'null');
+        if(Array.isArray(existing) && existing.length) return existing;
+      }catch{}
+      const starters = ["Nok","Beam","Mint","Mild","Ploy"];
+      localStorage.setItem(VISITOR_KEY, JSON.stringify(starters));
+      return starters;
+    }
+    function addVisitor(name){
+      if(!name || name===CURRENT_USER) return;
+      let list = getVisitors().filter(x => x !== name);
+      list.unshift(name);
+      list = list.slice(0,8);
+      localStorage.setItem(VISITOR_KEY, JSON.stringify(list));
+    }
+    function formatChatTime(value){
+      if(!value) return new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      const d = new Date(value);
+      if(Number.isNaN(d.getTime())) return value;
+      return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+    function messageMediaHtml(msg){
+      if(!msg.media) return '';
+      const src = msg.media.url || '';
+      const keyAttr = msg.media.mediaKey ? ` data-media-key="${escapeHtml(msg.media.mediaKey)}"` : '';
+      if(msg.media.type === 'image'){
+        return `<div style="margin-top:8px"><img${keyAttr} src="${escapeHtml(src)}" alt="" style="max-width:220px;border-radius:14px;display:block"></div>`;
+      }
+      if(msg.media.type === 'video'){
+        return `<div style="margin-top:8px"><video${keyAttr} src="${escapeHtml(src)}" controls style="max-width:240px;border-radius:14px;display:block;background:#000"></video></div>`;
+      }
+      if(msg.media.type === 'audio'){
+        return `<div style="margin-top:8px"><audio${keyAttr} src="${escapeHtml(src)}" controls style="width:230px"></audio></div>`;
+      }
+      return '';
+    }
+    function ensureUpgradeStyles(){
+      if(document.getElementById('upgradeV7Styles')) return;
+      const style = document.createElement('style');
+      style.id = 'upgradeV7Styles';
+      style.textContent = `
+        .upgrade-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .micro-btn{min-width:96px}
+        .profile-card{padding:16px;border-radius:24px;border:1px solid var(--line);background:#fff;display:grid;gap:10px}
+        .discover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+        .discover-card{padding:16px;border-radius:22px;border:1px solid var(--line);background:#fff;display:grid;gap:10px}
+        .tiny-muted{font-size:11px;color:var(--muted)}
+        .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+        .circle-chip{padding:6px 10px;border-radius:999px;background:#fff7ed;border:1px solid #fed7aa;font-size:12px}
+        .recording{background:#fee2e2 !important;border-color:#fca5a5 !important}
+        @media (max-width:1100px){.discover-grid{grid-template-columns:1fr}}
+      `;
+      document.head.appendChild(style);
+    }
+    function addExtraTabs(){
+      const tabs = document.getElementById('tabs');
+      if(!tabs || tabs.querySelector('[data-tab="discover"]')) return;
+      tabs.insertAdjacentHTML('beforeend', `
+        <button class="tab" data-tab="discover">发现</button>
+        <button class="tab" data-tab="profile">主页</button>
+      `);
+      document.querySelector('.layout main').insertAdjacentHTML('beforeend', `
+        <section class="tab-panel" id="panel-discover"><div class="card section"><div id="discoverRoot"></div></div></section>
+        <section class="tab-panel" id="panel-profile"><div class="card section"><div id="profileRoot"></div></div></section>
+      `);
+      initTabs();
+    }
+    function enhanceQuickNav(){
+      const root = document.getElementById('quickNav');
+      if(!root) return;
+      root.insertAdjacentHTML('beforeend', `
+        <button class="btn soft" data-go="discover">发现</button>
+        <button class="btn soft" data-go="profile">我的主页</button>
+      `);
+      [...root.querySelectorAll('[data-go]')].forEach(btn=>btn.onclick=()=>activateTab(btn.dataset.go));
+    }
+    function renderDiscoverPanel(){
+      const root = document.getElementById('discoverRoot');
+      if(!root) return;
+      const visitors = getVisitors();
+      const recs = [
+        {name:'Nok', vibe:'泰语歌搭子', tags:['泰语热歌','夜聊','友好']},
+        {name:'Beam', vibe:'视频区活跃', tags:['翻唱','视频号','轻松']},
+        {name:'Mint', vibe:'同城聊天', tags:['Kuala Lumpur','咖啡','交友']},
+        {name:'Mild', vibe:'彩虹圈常驻', tags:['彩虹圈','动态','拍照']},
+        {name:'Ploy', vibe:'深夜电台党', tags:['电台','聊天','慢热']},
+        {name:'Fah', vibe:'音乐分享控', tags:['歌单','泰剧OST','日常']}
+      ];
+      root.innerHTML = `
+        <div class="composer-card"><div class="composer-title">🔎 发现同频的人</div><div class="small">这里做成偏社区推荐页：看最近访客、推荐聊天对象、快速进入彩虹圈或私聊。</div></div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="small">最近来过你主页的人</div>
+          <div class="chip-row" style="margin-top:10px">${visitors.map(v=>`<span class="circle-chip">${escapeHtml(v)}</span>`).join('')}</div>
+        </div>
+        <div class="discover-grid">
+          ${recs.map(person=>`
+            <div class="discover-card">
+              <div class="post-user"><div class="avatar">${escapeHtml(person.name[0])}</div><div><strong>${escapeHtml(person.name)}</strong><div class="small">${escapeHtml(person.vibe)}</div></div></div>
+              <div class="chip-row">${person.tags.map(t=>`<span class="badge">${escapeHtml(t)}</span>`).join('')}</div>
+              <div class="upgrade-toolbar">
+                <button class="btn primary" data-open-chat-user="${escapeHtml(person.name)}">私聊TA</button>
+                <button class="btn soft" data-visit-user="${escapeHtml(person.name)}">看主页</button>
+              </div>
+            </div>`).join('')}
+        </div>
+      `;
+      [...root.querySelectorAll('[data-open-chat-user]')].forEach(btn=>btn.onclick=()=>openChatWith(btn.dataset.openChatUser));
+      [...root.querySelectorAll('[data-visit-user]')].forEach(btn=>btn.onclick=()=>{ addVisitor(btn.dataset.visitUser); activateTab('profile'); renderProfilePanel(btn.dataset.visitUser); });
+    }
+    function renderProfilePanel(name=CURRENT_USER){
+      const root = document.getElementById('profileRoot');
+      if(!root) return;
+      if(name !== CURRENT_USER) addVisitor(name);
+      const profile = getProfile();
+      const minePosts = posts.filter(p=>p.user===CURRENT_USER);
+      const totalLikes = minePosts.reduce((n,p)=>n+(p.likes||0),0);
+      const totalVideos = minePosts.filter(p=>p.type==='video').length;
+      const visitors = getVisitors();
+      const editable = name===CURRENT_USER;
+      root.innerHTML = `
+        <div class="profile-card">
+          <div class="post-user"><div class="avatar">${escapeHtml((editable?profile.name:name)[0] || 'Y')}</div><div><div style="font-size:22px;font-weight:800">${escapeHtml(editable?profile.name:name)}</div><div class="small">${editable ? escapeHtml(profile.city || 'Kuala Lumpur') : '社区成员'}</div></div></div>
+          <div class="chip-row">${(editable?profile.tags:['社区','彩虹友好','活跃']).map(t=>`<span class="badge">${escapeHtml(t)}</span>`).join('')}</div>
+          <div>${escapeHtml(editable?profile.bio:'这是一个彩虹友好的个人主页。')}</div>
+          <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+            <div class="stat"><div class="small">我的动态</div><div class="num">${editable?minePosts.length:Math.max(3, Math.min(12, name.length+2))}</div></div>
+            <div class="stat"><div class="small">收到喜欢</div><div class="num">${editable?totalLikes:Math.max(18, name.length*8)}</div></div>
+            <div class="stat"><div class="small">视频</div><div class="num">${editable?totalVideos:2}</div></div>
+          </div>
+          <div class="panel"><div class="small">最近访客</div><div class="chip-row" style="margin-top:8px">${visitors.map(v=>`<span class="circle-chip">${escapeHtml(v)}</span>`).join('')}</div></div>
+          ${editable ? `
+          <div class="stack">
+            <input class="input" id="profileNameInput" value="${escapeHtml(profile.name)}" placeholder="昵称">
+            <input class="input" id="profileCityInput" value="${escapeHtml(profile.city||'')}" placeholder="城市">
+            <input class="input" id="profileTagsInput" value="${escapeHtml((profile.tags||[]).join(' / '))}" placeholder="标签，用 / 分隔">
+            <textarea class="textarea" id="profileBioInput" placeholder="写一段自我介绍">${escapeHtml(profile.bio||'')}</textarea>
+            <div class="upgrade-toolbar"><button class="btn primary" id="saveProfileBtn">保存主页</button><button class="btn soft" id="gotoMinePostsBtn">看我的动态</button></div>
+          </div>` : `
+          <div class="upgrade-toolbar"><button class="btn primary" id="chatVisitUserBtn">私聊TA</button></div>`}
+        </div>`;
+      if(editable){
+        document.getElementById('saveProfileBtn').onclick = ()=>{
+          const next = {
+            name: document.getElementById('profileNameInput').value.trim() || 'You',
+            city: document.getElementById('profileCityInput').value.trim() || 'Kuala Lumpur',
+            bio: document.getElementById('profileBioInput').value.trim() || '欢迎来到我的彩虹主页',
+            tags: document.getElementById('profileTagsInput').value.split('/').map(x=>x.trim()).filter(Boolean).slice(0,6)
+          };
+          saveProfile(next);
+          renderProfilePanel();
+        };
+        document.getElementById('gotoMinePostsBtn').onclick = ()=>{ activateTab('thai_friends'); setFeedFilter('thai_friends','mine'); };
+      } else {
+        document.getElementById('chatVisitUserBtn').onclick = ()=>openChatWith(name);
+      }
+    }
+    const originalRenderFriendList = renderFriendList;
+    renderFriendList = function(){
+      originalRenderFriendList();
+      const root = document.getElementById('friendList');
+      if(!root || root.querySelector('[data-chat-upgrade-note]')) return;
+      const info = document.createElement('div');
+      info.className = 'safe-note';
+      info.dataset.chatUpgradeNote = '1';
+      info.textContent = '升级版聊天已支持发送图片、视频和语音消息。';
+      root.prepend(info);
+    };
+    const originalRenderChat = renderChat;
+    renderChat = async function(){
+        const root = document.getElementById('chatMessages');
+        const title = document.getElementById('activeFriendTitle');
+        if(!root || !title) return originalRenderChat();
+        if(!activeFriend){ title.textContent = '请选择好友开始聊天'; root.innerHTML = `<div class="empty">还没有打开对话，先从左侧选一个人。</div>`; return; }
+        title.textContent = `正在和 ${activeFriend} 聊天`;
+        const list = messages.filter(m=>m.friendName===activeFriend);
+        if(!list.length){ root.innerHTML = `<div class="empty">先发一句消息开始聊天吧。</div>`; return; }
+        root.innerHTML = list.map(msg=>`
+          <div class="bubble-wrap ${msg.sender===CURRENT_USER?'me':''}">
+            <div class="bubble ${msg.sender===CURRENT_USER?'me':''}">
+              <div class="tiny-muted">${escapeHtml(msg.sender)} · ${escapeHtml(formatChatTime(msg.createdAt || msg.time))}</div>
+              ${msg.text ? `<div style="margin-top:4px">${escapeHtml(msg.text)}</div>` : ``}
+              ${messageMediaHtml(msg)}
+            </div>
+          </div>`).join('');
+        root.scrollTop = root.scrollHeight;
+        await hydrateMedia(root);
+    };
+    function attachChatComposer(){
+      if(document.getElementById('chatMediaToolbar')) return;
+      const chatPanel = document.querySelector('#panel-friends .card.section.stack:last-child');
+      const inputBar = document.querySelector('#panel-friends .toolbar:last-child');
+      if(!chatPanel || !inputBar) return;
+      const toolbar = document.createElement('div');
+      toolbar.id = 'chatMediaToolbar';
+      toolbar.className = 'upgrade-toolbar';
+      toolbar.innerHTML = `
+        <button class="btn soft micro-btn" id="chatImageBtn">发图片</button>
+        <button class="btn soft micro-btn" id="chatVideoBtn">发视频</button>
+        <button class="btn pink micro-btn" id="chatVoiceBtn">语音消息</button>
+        <span class="small" id="chatMediaHint">支持文字 + 图片 + 视频 + 语音</span>
+        <input type="file" accept="image/*" id="chatImageInput" class="hidden">
+        <input type="file" accept="video/*" id="chatVideoInput" class="hidden">
+      `;
+      inputBar.insertAdjacentElement('beforebegin', toolbar);
+      document.getElementById('chatImageBtn').onclick = ()=>document.getElementById('chatImageInput').click();
+      document.getElementById('chatVideoBtn').onclick = ()=>document.getElementById('chatVideoInput').click();
+      document.getElementById('chatImageInput').onchange = async(e)=>{
+        const file = e.target.files && e.target.files[0]; e.target.value='';
+        if(file) await sendChatMedia(file, 'image');
+      };
+      document.getElementById('chatVideoInput').onchange = async(e)=>{
+        const file = e.target.files && e.target.files[0]; e.target.value='';
+        if(file) await sendChatMedia(file, 'video');
+      };
+      document.getElementById('chatVoiceBtn').onclick = toggleVoiceRecording;
+    }
+    async function sendChatMedia(file, kind){
+      if(!activeFriend) return activateTab('friends');
+      try{
+        const media = await buildMediaItemWithFallback(file);
+        media.type = kind;
+        messages.push({
+          id: Date.now(), friendName: activeFriend, sender: CURRENT_USER, text: '', media,
+          time: formatChatTime(), createdAt: new Date().toISOString()
+        });
+        saveSocialData();
+        renderFriendList();
+        renderChat();
+      }catch(err){
+        alert(kind==='video' ? '视频太大或浏览器限制了本地保存，换更小的视频再试。' : '图片保存失败，请换一张更小的图片再试。');
+      }
+    }
+    async function toggleVoiceRecording(){
+      const btn = document.getElementById('chatVoiceBtn');
+      if(!activeFriend) return activateTab('friends');
+      if(isRecordingVoice){
+        isRecordingVoice = false;
+        btn.classList.remove('recording');
+        btn.textContent = '语音消息';
+        mediaRecorder && mediaRecorder.stop();
+        if(recordingStream) recordingStream.getTracks().forEach(t=>t.stop());
+        return;
+      }
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
+        alert('当前浏览器不支持语音录制。');
+        return;
+      }
+      try{
+        recordingChunks = [];
+        recordingStream = await navigator.mediaDevices.getUserMedia({audio:true});
+        mediaRecorder = new MediaRecorder(recordingStream);
+        mediaRecorder.ondataavailable = e=>{ if(e.data && e.data.size) recordingChunks.push(e.data); };
+        mediaRecorder.onstop = async()=>{
+          try{
+            const blob = new Blob(recordingChunks, {type:'audio/webm'});
+            const file = new File([blob], `voice-${Date.now()}.webm`, {type:'audio/webm'});
+            const media = await buildMediaItemWithFallback(file);
+            media.type = 'audio';
+            messages.push({ id: Date.now(), friendName: activeFriend, sender: CURRENT_USER, text:'', media, time: formatChatTime(), createdAt: new Date().toISOString() });
+            saveSocialData();
+            renderFriendList();
+            renderChat();
+          }catch{ alert('语音保存失败，请再试一次。'); }
+        };
+        mediaRecorder.start();
+        isRecordingVoice = true;
+        btn.classList.add('recording');
+        btn.textContent = '停止录音';
+      }catch{
+        alert('无法开启麦克风。');
+      }
+    }
+    function patchOpenChat(){
+      const original = openChatWith;
+      openChatWith = function(name, preset=''){
+        addVisitor(name);
+        original(name, preset);
+        renderProfilePanel();
+        renderDiscoverPanel();
+      }
+    }
+    function upgradeStats(){
+      const original = renderStats;
+      renderStats = function(){
+        original();
+        const root = document.getElementById('statsGrid');
+        if(!root) return;
+        const minePosts = posts.filter(p=>p.user===CURRENT_USER).length;
+        const likes = posts.filter(p=>p.user===CURRENT_USER).reduce((n,p)=>n+(p.likes||0),0);
+        root.insertAdjacentHTML('beforeend', `<div class="stat"><div class="small">我的主页访客</div><div class="num">${getVisitors().length}</div><div class="small">最近来过的人</div></div><div class="stat"><div class="small">收到喜欢</div><div class="num">${likes}</div><div class="small">我的${minePosts}条动态</div></div>`);
+      }
+    }
+    function extendSongCatalog(){
+      const extraSongs = [
+        { id: 45, title: "ลาลาลอย (100%)", artist: "The Toys", duration: "3:35", genre: "泰语流行", mood: "轻快", cover: covers[0], tag: "泰语", plays: 950000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 46, title: "พบรัก", artist: "INK WARUNTORN", duration: "3:58", genre: "泰语流行", mood: "甜", cover: covers[1], tag: "泰语", plays: 930000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 47, title: "ถ้าเราเจอกันอีก", artist: "Tilly Birds", duration: "4:27", genre: "泰语抒情", mood: "遗憾", cover: covers[2], tag: "泰语", plays: 910000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 48, title: "คิด(แต่ไม่)ถึง", artist: "Tilly Birds", duration: "4:12", genre: "泰语流行", mood: "想念", cover: covers[3], tag: "泰语", plays: 880000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 49, title: "เวลาเธอยิ้ม", artist: "Polycat", duration: "3:41", genre: "泰语独立", mood: "温柔", cover: covers[4], tag: "泰语", plays: 860000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 50, title: "ฤดูที่ฉันเหงา", artist: "Flure", duration: "4:20", genre: "泰语经典", mood: "深夜", cover: covers[5], tag: "泰语", plays: 840000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 51, title: "ทางผ่าน", artist: "PURE", duration: "4:06", genre: "泰语抒情", mood: "心碎", cover: covers[6], tag: "泰语", plays: 820000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" },
+        { id: 52, title: "ดึงดัน", artist: "COCKTAIL x TaitosmitH", duration: "4:15", genre: "泰语摇滚", mood: "爆发", cover: covers[7], tag: "泰语", plays: 800000, pageUrl: "https://pixabay.com/music/search/thai/", collection: "泰语歌曲" }
+      ];
+      const existingIds = new Set(songs.map(s=>s.id));
+      extraSongs.forEach(song=>{ if(!existingIds.has(song.id)) songs.push(song); });
+    }
+    function bootstrapUpgradeV7(){
+      extendSongCatalog();
+      ensureUpgradeStyles();
+      addExtraTabs();
+      enhanceQuickNav();
+      patchOpenChat();
+      upgradeStats();
+      renderStats();
+      attachChatComposer();
+      renderDiscoverPanel();
+      renderProfilePanel();
+      renderFriendList();
+      renderChat();
+    }
+
+
+    const ACCOUNT_STORAGE_KEY = "rainbow_accounts_v11";
+    const SESSION_STORAGE_KEY = "rainbow_session_v11";
+
+    function defaultAdminAccount(){
+      return {
+        username: "rainbow_admin",
+        password: "Rainbow@2026",
+        role: "admin",
+        avatar: "",
+        bio: "我是社区管理员，负责维护站内秩序与内容展示。",
+        city: "Kuala Lumpur",
+        tags: ["管理员","彩虹友好","社区运营"],
+        createdAt: new Date().toISOString(),
+        userId: "admin-00001"
+      };
+    }
+    function loadAccounts(){
+      let list = [];
+      try{ list = JSON.parse(localStorage.getItem(ACCOUNT_STORAGE_KEY) || '[]'); }catch{}
+      if(!Array.isArray(list)) list = [];
+      if(!list.some(acc => acc && acc.username === 'rainbow_admin')) list.unshift(defaultAdminAccount());
+      localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(list));
+      return list;
+    }
+    function saveAccounts(list){ localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(list)); }
+    function getSession(){
+      try{ return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || 'null'); }catch{ return null; }
+    }
+    function setSession(username){ localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ username, loginAt: new Date().toISOString() })); }
+    function clearSession(){ localStorage.removeItem(SESSION_STORAGE_KEY); }
+    function getCurrentAccount(){
+      const session = getSession();
+      if(!session || !session.username) return null;
+      return loadAccounts().find(acc => acc.username === session.username) || null;
+    }
+    function updateCurrentAccount(patch){
+      const session = getSession();
+      if(!session) return;
+      const list = loadAccounts();
+      const idx = list.findIndex(acc => acc.username === session.username);
+      if(idx < 0) return;
+      list[idx] = { ...list[idx], ...patch };
+      if(patch.username && patch.username !== session.username) setSession(patch.username);
+      saveAccounts(list);
+    }
+    function humanDate(iso){
+      try{ return new Date(iso).toLocaleString('zh-CN',{hour12:false}); }catch{ return iso || ''; }
+    }
+    function avatarMarkup(account, large=false){
+      const name = (account && (account.username || account.name)) || 'U';
+      if(account && account.avatar) return `<img src="${account.avatar}" alt="avatar" class="avatar-photo ${large ? 'large' : ''}">`;
+      return `<div class="avatar ${large ? 'large' : ''}" style="width:${large ? 88 : 62}px;height:${large ? 88 : 62}px;font-size:${large ? 32 : 24}px">${escapeHtml(name.slice(0,1).toUpperCase())}</div>`;
+    }
+    async function fileToAvatarDataUrl(file){
+      return new Promise((resolve,reject)=>{
+        const reader = new FileReader();
+        reader.onerror = ()=>reject(new Error('read-failed'));
+        reader.onload = ()=>{
+          const img = new Image();
+          img.onload = ()=>{
+            const size = 256;
+            const canvas = document.createElement('canvas');
+            canvas.width = size; canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0,0,size,size);
+            const scale = Math.max(size / img.width, size / img.height);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            const x = (size - w) / 2;
+            const y = (size - h) / 2;
+            ctx.drawImage(img, x, y, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = ()=>reject(new Error('bad-image'));
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function applyAccountProfileHooks(){
+      getProfile = function(){
+        const account = getCurrentAccount();
+        return {
+          name: account?.username || CURRENT_USER,
+          bio: account?.bio || '欢迎来到我的彩虹主页',
+          tags: Array.isArray(account?.tags) && account.tags.length ? account.tags : ['彩虹友好','社区成员'],
+          city: account?.city || 'Kuala Lumpur',
+          avatar: account?.avatar || ''
+        };
+      };
+      saveProfile = function(profile){
+        updateCurrentAccount({
+          username: profile.name || CURRENT_USER,
+          city: profile.city || 'Kuala Lumpur',
+          bio: profile.bio || '欢迎来到我的彩虹主页',
+          tags: Array.isArray(profile.tags) ? profile.tags : []
+        });
+        const session = getSession();
+        if(session) CURRENT_USER = session.username;
+      };
+      renderProfilePanel = function(name=CURRENT_USER){
+        const root = document.getElementById('profileRoot');
+        if(!root) return;
+        const account = getCurrentAccount();
+        const isMe = name === CURRENT_USER;
+        const target = isMe ? account : null;
+        const minePosts = posts.filter(p=>p.user===CURRENT_USER);
+        const mineVideos = posts.filter(p=>p.user===CURRENT_USER && p.circle==='video').length;
+        const likes = minePosts.reduce((n,p)=>n+(p.likes||0),0);
+        root.innerHTML = isMe ? `
+          <div class="stack">
+            <div class="account-card">
+              <div class="avatar-stack">
+                ${avatarMarkup(account,true)}
+                <div>
+                  <div style="font-size:24px;font-weight:800">${escapeHtml(account.username)}</div>
+                  <div class="small">${escapeHtml(account.city || 'Kuala Lumpur')} · ${account.role === 'admin' ? '管理员账号' : '普通用户账号'}</div>
+                </div>
+              </div>
+              <div>${escapeHtml(account.bio || '欢迎来到我的彩虹主页')}</div>
+              <div class="auth-badges">${(account.tags||[]).map(tag=>`<span class="badge">${escapeHtml(tag)}</span>`).join('')}</div>
+            </div>
+            <div class="account-grid">
+              <div class="account-card">
+                <strong>个人主页编辑</strong>
+                <input class="input" id="profileNameInput" value="${escapeHtml(account.username)}" placeholder="昵称 / 账号名">
+                <input class="input" id="profileCityInput" value="${escapeHtml(account.city||'')}" placeholder="城市">
+                <input class="input" id="profileTagsInput" value="${escapeHtml((account.tags||[]).join(' / '))}" placeholder="标签，用 / 分隔">
+                <textarea class="textarea" id="profileBioInput" placeholder="写一段自我介绍">${escapeHtml(account.bio||'')}</textarea>
+                <div class="toolbar">
+                  <input type="file" accept="image/*" id="profileAvatarInput" class="input">
+                  <button class="btn primary" id="saveProfileBtn">保存主页</button>
+                </div>
+              </div>
+              <div class="account-card">
+                <strong>我的账号信息</strong>
+                <div><span class="small">账号</span><div class="mono">${escapeHtml(account.username)}</div></div>
+                <div><span class="small">密码</span><div class="mono">${escapeHtml(account.password)}</div></div>
+                <div><span class="small">账号 ID</span><div class="mono">${escapeHtml(account.userId || '')}</div></div>
+                <div><span class="small">注册时间</span><div>${escapeHtml(humanDate(account.createdAt))}</div></div>
+                <div><span class="small">角色</span><div>${account.role === 'admin' ? '管理员' : '普通用户'}</div></div>
+                <div class="toolbar">
+                  <button class="btn soft" id="gotoMinePostsBtn">查看我的动态</button>
+                  <button class="btn pink" id="logoutBtnProfile">退出登录</button>
+                </div>
+              </div>
+            </div>
+            <div class="account-grid">
+              <div class="account-card"><div class="small">我的动态</div><div class="num">${minePosts.length}</div></div>
+              <div class="account-card"><div class="small">我的视频</div><div class="num">${mineVideos}</div></div>
+              <div class="account-card"><div class="small">收到喜欢</div><div class="num">${likes}</div></div>
+              <div class="account-card"><div class="small">主页访客</div><div class="num">${getVisitors().length}</div></div>
+            </div>
+          </div>
+        ` : `
+          <div class="account-card">
+            <div class="avatar-stack"><div class="avatar">${escapeHtml((name||'U').slice(0,1).toUpperCase())}</div><div><div style="font-size:22px;font-weight:800">${escapeHtml(name)}</div><div class="small">社区成员</div></div></div>
+            <div>这是一个彩虹友好的个人主页。</div>
+            <div class="toolbar"><button class="btn pink" data-chat-user="${escapeHtml(name)}">私聊TA</button></div>
+          </div>`;
+        if(isMe){
+          document.getElementById('gotoMinePostsBtn').onclick = ()=>{ activateTab('thai_friends'); setFeedFilter('thai_friends','mine'); };
+          document.getElementById('logoutBtnProfile').onclick = logoutAndLock;
+          document.getElementById('saveProfileBtn').onclick = async()=>{
+            try{
+              const avatarInput = document.getElementById('profileAvatarInput');
+              const oldUsername = CURRENT_USER;
+              const patch = {
+                username: document.getElementById('profileNameInput').value.trim() || CURRENT_USER,
+                city: document.getElementById('profileCityInput').value.trim() || 'Kuala Lumpur',
+                bio: document.getElementById('profileBioInput').value.trim() || '欢迎来到我的彩虹主页',
+                tags: document.getElementById('profileTagsInput').value.split('/').map(x=>x.trim()).filter(Boolean).slice(0,6)
+              };
+              if(avatarInput.files && avatarInput.files[0]) patch.avatar = await fileToAvatarDataUrl(avatarInput.files[0]);
+              if(patch.username !== oldUsername){
+                posts.forEach(post=>{ if(post.user === oldUsername) post.user = patch.username; });
+                messages.forEach(msg=>{ if(msg.sender === oldUsername) msg.sender = patch.username; });
+                savePosts();
+                saveSocialData();
+              }
+              updateCurrentAccount(patch);
+              CURRENT_USER = getSession().username;
+              renderAccountHub();
+              renderProfilePanel();
+              renderStats();
+              renderFeeds();
+              renderVideoList();
+              renderFriendList();
+              alert('个人主页已保存。');
+            }catch(err){ alert('头像或资料保存失败，请换一张更小的头像再试。'); }
+          };
+        }
+        root.querySelectorAll('[data-chat-user]').forEach(btn=>btn.onclick=()=>openChatWith(btn.dataset.chatUser));
+      };
+    }
+    function renderAccountHub(){
+      const quickNav = document.getElementById('quickNav');
+      const account = getCurrentAccount();
+      if(!quickNav || !account) return;
+      const existing = document.getElementById('accountHubCard');
+      if(existing) existing.remove();
+      const card = document.createElement('div');
+      card.className = 'user-mini-card';
+      card.id = 'accountHubCard';
+      card.innerHTML = `
+        <div class="avatar-stack">
+          ${avatarMarkup(account,false)}
+          <div>
+            <div><strong>${escapeHtml(account.username)}</strong></div>
+            <div class="small">${account.role === 'admin' ? '管理员账号' : '已登录用户'}</div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn soft" id="goProfileCenterBtn">我的主页</button>
+          <button class="btn pink" id="logoutBtnMini">退出</button>
+        </div>`;
+      quickNav.prepend(card);
+      document.getElementById('goProfileCenterBtn').onclick = ()=>{ activateTab('profile'); renderProfilePanel(); };
+      document.getElementById('logoutBtnMini').onclick = logoutAndLock;
+      const hero = document.querySelector('.hero-side .small');
+      if(hero) hero.textContent = `快捷入口 / ${account.username} / ${account.role === 'admin' ? '管理员' : '个人中心'}`;
+    }
+    function ensureAdminPanel(){
+      const tabs = document.getElementById('tabs');
+      const main = document.querySelector('main');
+      const account = getCurrentAccount();
+      const hasTab = !!tabs.querySelector('[data-tab="admin"]');
+      if(account && account.role === 'admin' && !hasTab){
+        tabs.insertAdjacentHTML('beforeend', `<button class="tab" data-tab="admin">管理台</button>`);
+        main.insertAdjacentHTML('beforeend', `<section class="tab-panel" id="panel-admin"><div class="card section"><div id="adminRoot"></div></div></section>`);
+        tabs.querySelectorAll('.tab').forEach(tab=>tab.onclick = ()=>activateTab(tab.dataset.tab));
+      }
+      if((!account || account.role !== 'admin') && hasTab){
+        tabs.querySelector('[data-tab="admin"]').remove();
+        const panel = document.getElementById('panel-admin'); if(panel) panel.remove();
+      }
+      renderAdminPanel();
+    }
+    function renderAdminPanel(){
+      const root = document.getElementById('adminRoot');
+      const account = getCurrentAccount();
+      if(!root || !account || account.role !== 'admin') return;
+      const accounts = loadAccounts();
+      root.innerHTML = `
+        <div class="stack">
+          <div class="account-card">
+            <div style="font-size:24px;font-weight:800">管理员控制台</div>
+            <div class="small">当前是本地演示版后台。它能管理当前浏览器里的账号数据，但不等于真实云端后台。要支撑 10 亿以上注册，需要分布式数据库、对象存储、消息队列、鉴权网关和多区域部署。</div>
+          </div>
+          <div class="account-grid">
+            <div class="account-card"><div class="small">当前浏览器账号数</div><div class="num">${accounts.length}</div></div>
+            <div class="account-card"><div class="small">管理员账号</div><div class="mono">rainbow_admin / Rainbow@2026</div></div>
+          </div>
+          <div class="account-card">
+            <strong>账号列表</strong>
+            <table class="admin-table">
+              <thead><tr><th>账号</th><th>角色</th><th>城市</th><th>注册时间</th></tr></thead>
+              <tbody>
+                ${accounts.map(acc=>`<tr><td class="mono">${escapeHtml(acc.username)}</td><td>${acc.role === 'admin' ? '管理员' : '用户'}</td><td>${escapeHtml(acc.city || '-')}</td><td>${escapeHtml(humanDate(acc.createdAt))}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+    function refreshAfterLogin(){
+      renderStats();
+      renderQuickNav && renderQuickNav();
+      renderAccountHub();
+      ensureAdminPanel();
+      renderFeeds();
+      renderVideoList();
+      renderFriendList();
+      renderChat();
+      renderDiscoverPanel && renderDiscoverPanel();
+      renderProfilePanel && renderProfilePanel();
+    }
+    function lockApp(){
+      document.body.classList.add('locked-app');
+      const overlay = document.getElementById('authOverlay');
+      if(overlay) overlay.style.display = 'flex';
+      const app = document.querySelector('.container');
+      if(app) app.style.filter = 'blur(8px)';
+    }
+    function unlockApp(){
+      document.body.classList.remove('locked-app');
+      const overlay = document.getElementById('authOverlay');
+      if(overlay) overlay.style.display = 'flex';
+      const app = document.querySelector('.container');
+      if(app) app.style.filter = 'none';
+      const session = getSession();
+      if(session && session.username){
+        CURRENT_USER = session.username;
+        if(overlay) overlay.style.display = 'none';
+      }
+      refreshAfterLogin();
+    }
+    function logoutAndLock(){
+      clearSession();
+      CURRENT_USER = 'You';
+      lockApp();
+    }
+    function bindAuthTabs(){
+      document.querySelectorAll('[data-auth-tab]').forEach(btn=>{
+        btn.onclick = ()=>{
+          document.querySelectorAll('[data-auth-tab]').forEach(x=>x.classList.remove('active'));
+          document.querySelectorAll('.auth-panel').forEach(x=>x.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.authTab === 'login' ? 'authPanelLogin' : 'authPanelRegister').classList.add('active');
+        };
+      });
+    }
+    function bindAuthActions(){
+      document.getElementById('loginBtn').onclick = ()=>{
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        const account = loadAccounts().find(acc => acc.username === username && acc.password === password);
+        if(!account) return alert('账号或密码不对。');
+        setSession(account.username);
+        unlockApp();
+      };
+      document.getElementById('registerBtn').onclick = ()=>{
+        const username = document.getElementById('registerUsername').value.trim();
+        const password = document.getElementById('registerPassword').value.trim();
+        const city = document.getElementById('registerCity').value.trim() || 'Kuala Lumpur';
+        const bio = document.getElementById('registerBio').value.trim() || '这是我的自我介绍。';
+        if(username.length < 3) return alert('账号至少 3 位。');
+        if(password.length < 4) return alert('密码至少 4 位。');
+        const list = loadAccounts();
+        if(list.some(acc => acc.username.toLowerCase() === username.toLowerCase())) return alert('这个账号名已经被注册了。');
+        list.push({
+          username, password, role: 'user', avatar: '', bio, city,
+          tags: ['新用户','彩虹友好'],
+          createdAt: new Date().toISOString(),
+          userId: `user-${Date.now()}`
+        });
+        saveAccounts(list);
+        setSession(username);
+        unlockApp();
+      };
+    }
+    function bootstrapAuthSystem(){
+      loadAccounts();
+      bindAuthTabs();
+      bindAuthActions();
+      applyAccountProfileHooks();
+      const session = getSession();
+      if(session && session.username){
+        CURRENT_USER = session.username;
+        unlockApp();
+      }else{
+        lockApp();
+      }
+    }
+
+
+    init();
+    bootstrapUpgradeV7();
+    bootstrapAuthSystem();
+  </script>
+</body>
+</html>
